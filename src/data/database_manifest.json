@@ -1,0 +1,39 @@
+{
+  "edition": "new13_2026",
+  "editionLabel": "新問題集版 (全13PDF完全収録)",
+  "generatedAt": "2026-12-13",
+  "totalIngestedFiles": 13,
+  "totalQuestions": 613,
+  "breakdown": {
+    "multipleChoice": 577,
+    "singleChoice": 460,
+    "multiSelect": 55,
+    "dragAndDrop": 62,
+    "simulations": 36,
+    "withDiagrams": 124
+  },
+  "categories": {
+    "Network Fundamentals": 92,
+    "Network Access": 189,
+    "IP Connectivity": 98,
+    "IP Services": 46,
+    "Security Fundamentals": 64,
+    "Automation and Programmability": 88,
+    "Simulation": 36
+  },
+  "parts": {
+    "sec1_1": 37,
+    "sec1_2": 23,
+    "sec1_3": 32,
+    "sec2_1": 65,
+    "sec2_2": 108,
+    "sec2_3": 16,
+    "sec3_1": 48,
+    "sec3_2": 38,
+    "sec3_3": 12,
+    "sec4": 46,
+    "sec5": 64,
+    "sec6": 88,
+    "simulation": 36
+  }
+}
