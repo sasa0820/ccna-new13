@@ -374,7 +374,7 @@ export default function App() {
                     <div className="flex items-center space-x-2">
                       <Filter className="w-5 h-5 text-cyan-400" />
                       <h2 className="text-lg font-bold text-white">
-                        {currentTab === 'simulation' && `実機シミュレーション演習 (全${QUESTION_TYPE_COUNTS.simulation}タスク)`}
+                        {currentTab === 'simulation' && `実機シミュレーション演習 (全${QUESTION_TYPE_COUNTS.simulation}問・全36タスク)`}
                         {currentTab === 'mistakes' && `復習・ミス問題集中演習 (${filteredQuestions.length}問)`}
                         {currentTab === 'bookmarks' && `チェック・重要問題演習 (${filteredQuestions.length}問)`}
                         {currentTab === 'drill' && 'CCNAドリル問題一覧・フィルター'}
@@ -516,9 +516,16 @@ export default function App() {
                                   </span>
                                 )}
                                 {q.type === 'simulation' && (
-                                  <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
-                                    SIM
-                                  </span>
+                                  <>
+                                    <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+                                      SIM
+                                    </span>
+                                    {q.tasks && q.tasks.length > 0 && (
+                                      <span className="text-[10px] font-bold text-cyan-300 bg-cyan-500/15 px-1.5 py-0.5 rounded border border-cyan-500/30">
+                                        全{q.tasks.length}タスク
+                                      </span>
+                                    )}
+                                  </>
                                 )}
                               </div>
 

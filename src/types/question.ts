@@ -7,6 +7,17 @@ export interface QuestionOption {
   text: string;
 }
 
+export interface SimulationTask {
+  taskNumber: number;
+  title: string;
+  questionText: string;
+  commandOutputs?: string | null;
+  correctAnswers: string[];
+  solution: string;
+  verificationCommands?: string[] | null;
+  explanation: string;
+}
+
 export interface QuestionItem {
   id: string;
   questionNumber: number;
@@ -29,6 +40,7 @@ export interface QuestionItem {
   explanation: string;
   keyPoints?: string[] | null;
   notes?: string | null;
+  tasks?: SimulationTask[];
 }
 
 export interface UserProgressRecord {

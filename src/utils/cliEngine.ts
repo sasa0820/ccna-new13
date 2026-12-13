@@ -19,6 +19,7 @@ export interface RequiredCliStep {
   rawCommand: string;
   canonicalCommand: string;
   completed: boolean;
+  taskNumber?: number;
 }
 
 export interface TopologyNode {
@@ -168,8 +169,11 @@ export function canonicalizeIosCommand(raw: string): string {
  * so the user's progress checklist focuses on actual configuration & operational requirements,
  * OR keeps `copy run start` / `clear ip ospf process` when explicitly part of the solution.
  */
-export function extractRequiredCliSteps(question: QuestionItem): RequiredCliStep[] {
-  const rawText = question.solution || (question.correctAnswers || []).join('\n');
+function parseCliStepsFromRawText(
+  rawText: string,
+  startIdx: number,
+  taskNumber?: number
+): RequiredCliStep[] {
   if (!rawText) return [];
 
   const lines = rawText.split(/\r?\n/);
@@ -186,7 +190,7 @@ export function extractRequiredCliSteps(question: QuestionItem): RequiredCliStep
     'yes',
   ]);
 
-  let stepIdx = 1;
+  let stepIdx = startIdx;
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#') || line.startsWith('//') || line.startsWith('＊') || line.startsWith('*') || line.startsWith('★')) {
@@ -246,7 +250,6 @@ export function extractRequiredCliSteps(question: QuestionItem): RequiredCliStep
 
     for (const dev of currentDevices) {
       const normalizedDev = dev.toUpperCase();
-      // Avoid duplicate identical consecutive commands on same device (except `interface ...` which may re-enter)
       steps.push({
         id: `step_${stepIdx++}`,
         device: normalizedDev,
@@ -254,11 +257,29 @@ export function extractRequiredCliSteps(question: QuestionItem): RequiredCliStep
         rawCommand: cmdPart,
         canonicalCommand: canonical,
         completed: false,
+        ...(taskNumber !== undefined ? { taskNumber } : {}),
       });
     }
   }
 
   return steps;
+}
+
+export function extractRequiredCliSteps(question: QuestionItem): RequiredCliStep[] {
+  if (question.tasks && question.tasks.length > 0) {
+    const allSteps: RequiredCliStep[] = [];
+    let nextIdx = 1;
+    for (const task of question.tasks) {
+      const rawText = task.solution || (task.correctAnswers || []).join('\n');
+      const taskSteps = parseCliStepsFromRawText(rawText, nextIdx, task.taskNumber);
+      nextIdx += taskSteps.length;
+      allSteps.push(...taskSteps);
+    }
+    return allSteps;
+  }
+
+  const rawText = question.solution || (question.correctAnswers || []).join('\n');
+  return parseCliStepsFromRawText(rawText, 1);
 }
 
 /**
@@ -702,7 +723,8 @@ export function processCliCommand(
   currentDevice: string,
   currentMode: IosMode,
   steps: RequiredCliStep[],
-  question: QuestionItem
+  question: QuestionItem,
+  activeTaskNumber?: number
 ): {
   nextMode: IosMode;
   outputLines: string[];
@@ -807,29 +829,41 @@ export function processCliCommand(
     outputLines.push('Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms');
   }
 
-  // Check if command satisfies any uncompleted step for this device (or any device if only 1 step matches)
+  // Check if command satisfies any uncompleted step:
+  // Priority 1: matching device AND matching activeTaskNumber
+  // Priority 2: matching device in any task
+  // Priority 3: unique fallback on another device (excluding ambiguous `interface ...`)
   let matchedStep: RequiredCliStep | undefined;
   const upperDev = currentDevice.toUpperCase();
+  const updatedSteps = [...steps];
 
-  const updatedSteps = steps.map(step => {
-    if (step.completed || matchedStep) return step;
-    if (step.device === upperDev && step.canonicalCommand === canonical) {
-      matchedStep = { ...step, completed: true };
-      return matchedStep;
+  let matchIdx = -1;
+  if (activeTaskNumber !== undefined) {
+    matchIdx = updatedSteps.findIndex(
+      s => !s.completed && s.device === upperDev && s.taskNumber === activeTaskNumber && s.canonicalCommand === canonical
+    );
+  }
+  if (matchIdx === -1) {
+    matchIdx = updatedSteps.findIndex(
+      s => !s.completed && s.device === upperDev && s.canonicalCommand === canonical
+    );
+  }
+  if (matchIdx === -1 && !canonical.startsWith('interface ')) {
+    if (activeTaskNumber !== undefined) {
+      matchIdx = updatedSteps.findIndex(
+        s => !s.completed && s.taskNumber === activeTaskNumber && s.canonicalCommand === canonical
+      );
     }
-    return step;
-  });
+    if (matchIdx === -1) {
+      matchIdx = updatedSteps.findIndex(
+        s => !s.completed && s.canonicalCommand === canonical
+      );
+    }
+  }
 
-  // Fallback: if user didn't switch device tab yet, but typed a command that uniquely matches an uncompleted step on another device, allow matching if it's not an ambiguous `interface` command
-  if (!matchedStep && !canonical.startsWith('interface ')) {
-    for (let i = 0; i < updatedSteps.length; i++) {
-      const step = updatedSteps[i];
-      if (!step.completed && step.canonicalCommand === canonical) {
-        matchedStep = { ...step, completed: true };
-        updatedSteps[i] = matchedStep;
-        break;
-      }
-    }
+  if (matchIdx !== -1) {
+    matchedStep = { ...updatedSteps[matchIdx], completed: true };
+    updatedSteps[matchIdx] = matchedStep;
   }
 
   return {

@@ -64,8 +64,12 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
   // Build visual network topology & required steps for this simulation
   const topology = useMemo(() => buildSimulationTopology(question, ALL_QUESTIONS), [question]);
   const initialSteps = useMemo(() => extractRequiredCliSteps(question), [question]);
+  const tasks = question.tasks && question.tasks.length > 0 ? question.tasks : null;
 
   const [steps, setSteps] = useState<RequiredCliStep[]>(initialSteps);
+  const [activeTaskNumber, setActiveTaskNumber] = useState<number>(tasks ? tasks[0].taskNumber : 1);
+  const [checklistScope, setChecklistScope] = useState<'task' | 'all'>('task');
+  const [solutionScope, setSolutionScope] = useState<'task' | 'all'>('task');
   const [activeDevice, setActiveDevice] = useState<string>(topology.devices[0] || 'R1');
   const [deviceModes, setDeviceModes] = useState<Record<string, IosMode>>({});
   const [deviceLogs, setDeviceLogs] = useState<Record<string, TerminalLine[]>>({});
@@ -79,11 +83,18 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Reset state when switching simulation task
+  // Reset state when switching simulation scenario
   useEffect(() => {
     const freshSteps = extractRequiredCliSteps(question);
     setSteps(freshSteps);
-    const defaultDev = topology.devices[0] || 'R1';
+    const firstTaskNum = question.tasks && question.tasks.length > 0 ? question.tasks[0].taskNumber : 1;
+    setActiveTaskNumber(firstTaskNum);
+    setChecklistScope('task');
+    setSolutionScope('task');
+    const firstTaskSteps = question.tasks
+      ? freshSteps.filter(s => s.taskNumber === firstTaskNum)
+      : freshSteps;
+    const defaultDev = firstTaskSteps[0]?.device || topology.devices[0] || 'R1';
     setActiveDevice(defaultDev);
     setDeviceModes({});
     setDeviceLogs({});
@@ -94,6 +105,23 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
     setAutoAwarded(false);
   }, [question.id, topology]);
 
+  const activeTask = useMemo(() => {
+    if (!tasks) return null;
+    return tasks.find(t => t.taskNumber === activeTaskNumber) || tasks[0];
+  }, [tasks, activeTaskNumber]);
+
+  const activeTaskIdx = tasks && activeTask
+    ? tasks.findIndex(t => t.taskNumber === activeTask.taskNumber)
+    : -1;
+
+  const selectTask = (taskNum: number) => {
+    setActiveTaskNumber(taskNum);
+    const taskSteps = steps.filter(s => s.taskNumber === taskNum);
+    if (taskSteps.length > 0 && !taskSteps.some(s => s.device === activeDevice.toUpperCase())) {
+      setActiveDevice(taskSteps[0].device);
+    }
+  };
+
   const currentMode: IosMode = deviceModes[activeDevice] || 'config';
   const currentPrompt = formatIosPrompt(activeDevice, currentMode);
   const currentLogs: TerminalLine[] = deviceLogs[activeDevice] || [];
@@ -102,7 +130,26 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
   const totalStepsCount = steps.length;
   const isAllCompleted = totalStepsCount > 0 && completedCount === totalStepsCount;
 
-  // Automatically record completion when all required commands are entered
+  const activeTaskSteps = useMemo(
+    () => (tasks && activeTask ? steps.filter(s => s.taskNumber === activeTask.taskNumber) : steps),
+    [tasks, activeTask, steps]
+  );
+  const activeTaskCompletedCount = activeTaskSteps.filter(s => s.completed).length;
+  const isActiveTaskCompleted =
+    activeTaskSteps.length > 0 && activeTaskCompletedCount === activeTaskSteps.length;
+
+  const completedTasksCount = useMemo(() => {
+    if (!tasks) return isAllCompleted ? 1 : 0;
+    return tasks.filter(t => {
+      const tSteps = steps.filter(s => s.taskNumber === t.taskNumber);
+      return tSteps.length > 0 && tSteps.every(s => s.completed);
+    }).length;
+  }, [tasks, steps, isAllCompleted]);
+
+  const displayedSteps =
+    tasks && checklistScope === 'task' ? activeTaskSteps : steps;
+
+  // Automatically record completion when all required commands across the scenario are entered
   useEffect(() => {
     if (isAllCompleted && !autoAwarded) {
       setAutoAwarded(true);
@@ -142,7 +189,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
 
     // If user typed '?' at end and pressed Enter, show context help
     if (cmd.endsWith('?')) {
-      const devSteps = steps.filter(s => s.device === activeDevice.toUpperCase());
+      const devSteps = displayedSteps.filter(s => s.device === activeDevice.toUpperCase());
       const helpLines = getContextHelp(cmd, currentMode, devSteps);
       appendLines(activeDevice, [
         { text: `${currentPrompt} ${cmd}`, type: 'cmd' },
@@ -152,7 +199,14 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
       return;
     }
 
-    const result = processCliCommand(cmd, activeDevice, currentMode, steps, question);
+    const result = processCliCommand(
+      cmd,
+      activeDevice,
+      currentMode,
+      steps,
+      question,
+      tasks ? activeTaskNumber : undefined
+    );
     const newLines: Omit<TerminalLine, 'id'>[] = [
       { text: `${currentPrompt} ${cmd}`, type: 'cmd' },
       ...result.outputLines.map(o => ({ text: o, type: 'output' as const })),
@@ -160,8 +214,9 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
 
     if (result.matchedStep) {
       const newCompletedCount = result.updatedSteps.filter(s => s.completed).length;
+      const taskLabel = result.matchedStep.taskNumber ? `[タスク${result.matchedStep.taskNumber}] ` : '';
       newLines.push({
-        text: `✓ [Ping-t 判定] 正しい設定コマンドを確認しました！ (${newCompletedCount}/${result.updatedSteps.length} ステップ完了)`,
+        text: `✓ [Ping-t 判定] ${taskLabel}正しい設定コマンドを確認しました！ (${newCompletedCount}/${result.updatedSteps.length} ステップ完了)`,
         type: 'success',
       });
     }
@@ -176,7 +231,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
 
   // Trigger Tab completion
   const triggerTabCompletion = () => {
-    const devSteps = steps.filter(s => s.device === activeDevice.toUpperCase());
+    const devSteps = displayedSteps.filter(s => s.device === activeDevice.toUpperCase());
     const { completedInput, suggestions } = getTabCompletion(cliInput, currentMode, devSteps);
     if (completedInput !== cliInput) {
       setCliInput(completedInput);
@@ -191,7 +246,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
 
   // Trigger '?' context-sensitive help immediately (just like real Cisco IOS!)
   const triggerContextHelp = () => {
-    const devSteps = steps.filter(s => s.device === activeDevice.toUpperCase());
+    const devSteps = displayedSteps.filter(s => s.device === activeDevice.toUpperCase());
     const helpLines = getContextHelp(cliInput, currentMode, devSteps);
     appendLines(activeDevice, [
       { text: `${currentPrompt} ${cliInput}?`, type: 'cmd' },
@@ -228,18 +283,22 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
     }
   };
 
-  // Auto-fill all remaining solution steps into the console (for quick learning/verification)
-  const handleAutoRunSolution = () => {
+  // Auto-fill remaining solution steps into the console (either current task only or all tasks)
+  const handleAutoRunSolution = (mode: 'task' | 'all' = 'task') => {
     let updated = [...steps];
     const logsByDev: Record<string, TerminalLine[]> = { ...deviceLogs };
     const modesByDev: Record<string, IosMode> = { ...deviceModes };
 
-    for (const step of updated) {
-      if (step.completed) continue;
+    const targetSteps =
+      tasks && mode === 'task'
+        ? updated.filter(s => s.taskNumber === activeTaskNumber && !s.completed)
+        : updated.filter(s => !s.completed);
+
+    for (const step of targetSteps) {
       const dev = step.device;
-      const mode = modesByDev[dev] || 'config';
-      const prompt = formatIosPrompt(dev, mode);
-      const res = processCliCommand(step.rawCommand, dev, mode, updated, question);
+      const curMode = modesByDev[dev] || 'config';
+      const prompt = formatIosPrompt(dev, curMode);
+      const res = processCliCommand(step.rawCommand, dev, curMode, updated, question, step.taskNumber);
       updated = res.updatedSteps;
       modesByDev[dev] = res.nextMode;
       const existing = logsByDev[dev] || [];
@@ -248,7 +307,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
         { id: `${Date.now()}_${Math.random()}`, text: `${prompt} ${step.rawCommand}`, type: 'cmd' },
         {
           id: `${Date.now()}_${Math.random()}`,
-          text: `✓ [Ping-t 判定] 設定完了: ${step.rawCommand}`,
+          text: `✓ [Ping-t 判定] ${step.taskNumber ? `[タスク${step.taskNumber}] ` : ''}設定完了: ${step.rawCommand}`,
           type: 'success',
         },
       ];
@@ -261,7 +320,10 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
   };
 
   const handleCopySolution = () => {
-    const text = question.solution || question.correctAnswers.join('\n');
+    const text =
+      tasks && activeTask && solutionScope === 'task'
+        ? activeTask.solution || activeTask.correctAnswers.join('\n')
+        : question.solution || question.correctAnswers.join('\n');
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -338,8 +400,12 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
           <CheckCircle2 className={`w-4 h-4 ${isAllCompleted ? 'text-emerald-400 animate-bounce' : 'text-cyan-400'}`} />
           <span className="text-xs font-bold">
             {isAllCompleted
-              ? `🎉 全コマンド正解・設定完了！ (${completedCount}/${totalStepsCount})`
-              : `設定進捗: ${completedCount} / ${totalStepsCount} ステップ完了`}
+              ? tasks
+                ? `🎉 全${tasks.length}タスク正解・設定完了！ (${completedCount}/${totalStepsCount})`
+                : `🎉 全コマンド正解・設定完了！ (${completedCount}/${totalStepsCount})`
+              : tasks
+                ? `進捗: ${completedTasksCount}/${tasks.length} タスク完了 (${completedCount}/${totalStepsCount} ステップ)`
+                : `設定進捗: ${completedCount} / ${totalStepsCount} ステップ完了`}
           </span>
         </div>
 
@@ -634,49 +700,138 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
             </div>
           </div>
 
-          {/* 2. Task Problem Statement & Ping-t Live Step Checklist */}
+          {/* 2. Task Selector Tabs + Problem Statement & Ping-t Live Step Checklist */}
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl flex-1">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <h3 className="text-xs sm:text-sm font-bold text-white flex items-center space-x-2">
                 <FileText className="w-4 h-4 text-emerald-400" />
-                <span>問題文・タスク要件</span>
+                <span>
+                  {tasks
+                    ? `${question.scenarioTitle || question.id}（全${tasks.length}タスク）`
+                    : '問題文・タスク要件'}
+                </span>
               </h3>
               <span className="text-[11px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
                 {question.category}
               </span>
             </div>
 
+            {/* Interactive Task Switcher Bar (when scenario has multiple tasks) */}
+            {tasks && activeTask && (
+              <div className="space-y-2" data-testid="sim-task-tabs">
+                <div className="flex flex-wrap gap-1.5">
+                  {tasks.map(t => {
+                    const tSteps = steps.filter(s => s.taskNumber === t.taskNumber);
+                    const tDone = tSteps.filter(s => s.completed).length;
+                    const tComplete = tSteps.length > 0 && tDone === tSteps.length;
+                    const isSelected = t.taskNumber === activeTask.taskNumber;
+
+                    return (
+                      <button
+                        key={t.taskNumber}
+                        type="button"
+                        onClick={() => selectTask(t.taskNumber)}
+                        data-testid={`sim-task-tab-${t.taskNumber}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer border ${
+                          isSelected
+                            ? tComplete
+                              ? 'bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-600/20'
+                              : 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-600/20'
+                            : tComplete
+                              ? 'bg-emerald-950/60 text-emerald-300 border-emerald-500/40 hover:bg-emerald-900/50'
+                              : 'bg-slate-950 text-slate-300 border-slate-700 hover:border-slate-500 hover:text-white'
+                        }`}
+                      >
+                        <span>{tComplete ? '✓ ' : ''}{t.title}</span>
+                        <span className="text-[10px] font-mono opacity-85">
+                          ({tDone}/{tSteps.length})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Quick Task Navigation & Completion Banner */}
+                {isActiveTaskCompleted && activeTaskIdx >= 0 && activeTaskIdx < tasks.length - 1 && (
+                  <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200">
+                    <span className="font-bold">✓ {activeTask.title} 完了！</span>
+                    <button
+                      type="button"
+                      onClick={() => selectTask(tasks[activeTaskIdx + 1].taskNumber)}
+                      className="px-2.5 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition cursor-pointer"
+                    >
+                      {tasks[activeTaskIdx + 1].title} へ進む →
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="bg-slate-950 border border-slate-800/90 rounded-xl p-4 text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-wrap max-h-60 overflow-y-auto">
-              {question.questionText}
+              {tasks && activeTask ? activeTask.questionText : question.questionText}
             </div>
 
             {/* Ping-t Style Real-Time Command Progress Checklist */}
             <div className="space-y-2 pt-1">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Ping-t リアルタイム判定チェックリスト</span>
+                  <span>
+                    {tasks && activeTask && checklistScope === 'task'
+                      ? `${activeTask.title} の必須コマンド判定`
+                      : '全タスク必須コマンド判定'}
+                  </span>
                 </span>
-                <span className={`text-xs font-mono font-bold ${isAllCompleted ? 'text-emerald-400' : 'text-cyan-400'}`}>
-                  {completedCount} / {totalStepsCount} 完了
-                </span>
+                <div className="flex items-center space-x-2">
+                  {tasks && (
+                    <button
+                      type="button"
+                      onClick={() => setChecklistScope(prev => (prev === 'task' ? 'all' : 'task'))}
+                      className="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer"
+                    >
+                      {checklistScope === 'task' ? '全タスク表示' : 'このタスクのみ'}
+                    </button>
+                  )}
+                  <span
+                    className={`text-xs font-mono font-bold ${
+                      (checklistScope === 'task' && tasks ? isActiveTaskCompleted : isAllCompleted)
+                        ? 'text-emerald-400'
+                        : 'text-cyan-400'
+                    }`}
+                  >
+                    {checklistScope === 'task' && tasks
+                      ? `${activeTaskCompletedCount} / ${activeTaskSteps.length} 完了`
+                      : `${completedCount} / ${totalStepsCount} 完了`}
+                  </span>
+                </div>
               </div>
 
               {/* Progress bar */}
               <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                 <div
-                  style={{ width: `${totalStepsCount > 0 ? Math.round((completedCount / totalStepsCount) * 100) : 0}%` }}
+                  style={{
+                    width: `${
+                      displayedSteps.length > 0
+                        ? Math.round((displayedSteps.filter(s => s.completed).length / displayedSteps.length) * 100)
+                        : 0
+                    }%`,
+                  }}
                   className={`h-full transition-all duration-300 ${
-                    isAllCompleted ? 'bg-emerald-500' : 'bg-cyan-500'
+                    displayedSteps.length > 0 && displayedSteps.every(s => s.completed)
+                      ? 'bg-emerald-500'
+                      : 'bg-cyan-500'
                   }`}
                 />
               </div>
 
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 pt-1">
-                {steps.map((step, idx) => (
+                {displayedSteps.map((step, idx) => (
                   <div
                     key={step.id}
-                    onClick={() => setActiveDevice(step.device)}
+                    onClick={() => {
+                      setActiveDevice(step.device);
+                      if (tasks && step.taskNumber) setActiveTaskNumber(step.taskNumber);
+                    }}
                     className={`flex items-center justify-between px-3 py-2 rounded-lg border text-xs font-mono transition cursor-pointer ${
                       step.completed
                         ? 'bg-emerald-950/50 border-emerald-500/70 text-emerald-200 shadow-sm shadow-emerald-950/50'
@@ -693,6 +848,11 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
                       }`}>
                         {step.completed ? '✓' : idx + 1}
                       </span>
+                      {tasks && checklistScope === 'all' && step.taskNumber && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-sans shrink-0">
+                          T{step.taskNumber}
+                        </span>
+                      )}
                       <span className="font-bold text-cyan-400 shrink-0">[{step.device}]</span>
                       <span className="truncate">
                         {step.completed || showSolution
@@ -729,7 +889,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
               <div className="flex items-center space-x-1.5 overflow-x-auto">
                 <Cpu className="w-4 h-4 text-cyan-400 mr-1 shrink-0" />
                 {topology.devices.map(dev => {
-                  const devSteps = steps.filter(s => s.device === dev);
+                  const devSteps = displayedSteps.filter(s => s.device === dev);
                   const isDevDone = devSteps.length > 0 && devSteps.every(s => s.completed);
                   const isCurrent = activeDevice === dev;
 
@@ -783,13 +943,23 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={handleAutoRunSolution}
+                  onClick={() => handleAutoRunSolution('task')}
                   data-testid="sim-autorun-btn"
                   className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer"
-                  title="模範解答コマンドをコンソールに自動入力して動作確認"
+                  title="現在のタスクの模範解答コマンドをコンソールに自動入力"
                 >
-                  模範コマンド自動投入
+                  {tasks && activeTask ? `${activeTask.title} 自動投入` : '模範コマンド自動投入'}
                 </button>
+                {tasks && !isAllCompleted && (
+                  <button
+                    type="button"
+                    onClick={() => handleAutoRunSolution('all')}
+                    className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-bold cursor-pointer"
+                    title="全タスクの模範コマンドをまとめて自動投入"
+                  >
+                    全タスク投入
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -810,14 +980,18 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
               <div className="bg-emerald-600/25 border-b border-emerald-500/50 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm text-emerald-200 animate-fadeIn">
                 <div className="flex items-center space-x-2 font-bold">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>すべての必須コンフィグが正しく入力されました！（ステータス：正解・完了）</span>
+                  <span>
+                    {tasks
+                      ? `全${tasks.length}タスクの必須コンフィグが正しく入力されました！（ステータス：正解・完了）`
+                      : 'すべての必須コンフィグが正しく入力されました！（ステータス：正解・完了）'}
+                  </span>
                 </div>
                 <button
                   type="button"
                   onClick={onNext}
                   className="px-3 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg text-xs transition cursor-pointer shrink-0"
                 >
-                  次のタスクへ →
+                  次の問題へ →
                 </button>
               </div>
             )}
@@ -918,22 +1092,56 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
           {/* Collapsible Solution & Detailed Explanation Drawer */}
           {showSolution && (
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl animate-fadeIn">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                <h3 className="text-sm font-bold text-amber-400 flex items-center space-x-2">
-                  <Sparkles className="w-4 h-4" />
-                  <span>模範コンフィグレーション & 解説</span>
-                </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                <div className="flex items-center space-x-2">
+                  <h3 className="text-sm font-bold text-amber-400 flex items-center space-x-2">
+                    <Sparkles className="w-4 h-4" />
+                    <span>
+                      {tasks && activeTask && solutionScope === 'task'
+                        ? `模範コンフィグレーション & 解説（${activeTask.title}）`
+                        : '模範コンフィグレーション & 解説（全タスク）'}
+                    </span>
+                  </h3>
+                  {tasks && activeTask && (
+                    <div className="flex items-center bg-slate-950 rounded-lg p-0.5 border border-slate-800 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setSolutionScope('task')}
+                        className={`px-2 py-0.5 rounded font-bold cursor-pointer ${
+                          solutionScope === 'task'
+                            ? 'bg-amber-500/25 text-amber-300'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {activeTask.title}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSolutionScope('all')}
+                        className={`px-2 py-0.5 rounded font-bold cursor-pointer ${
+                          solutionScope === 'all'
+                            ? 'bg-amber-500/25 text-amber-300'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        全タスク
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <button
                   onClick={handleCopySolution}
                   className="flex items-center space-x-1 px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium border border-slate-700 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
-                  <span>{copied ? 'コピー完了！' : '全コマンドをコピー'}</span>
+                  <span>{copied ? 'コピー完了！' : 'コマンドをコピー'}</span>
                 </button>
               </div>
 
               <div className="bg-slate-950 border border-amber-900/40 rounded-xl p-4 font-mono text-xs sm:text-sm text-amber-300 overflow-x-auto leading-relaxed whitespace-pre">
-                {question.solution || question.correctAnswers.join('\n')}
+                {tasks && activeTask && solutionScope === 'task'
+                  ? activeTask.solution || activeTask.correctAnswers.join('\n')
+                  : question.solution || question.correctAnswers.join('\n')}
               </div>
 
               <div className="space-y-1.5">
@@ -942,7 +1150,9 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
                   <span>詳細解説</span>
                 </div>
                 <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
-                  {question.explanation}
+                  {tasks && activeTask && solutionScope === 'task'
+                    ? activeTask.explanation || '模範コマンドを確認してください。'
+                    : question.explanation}
                 </div>
               </div>
             </div>
@@ -950,7 +1160,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
         </div>
       </div>
 
-      {/* Bottom Completion & Task Navigation Bar */}
+      {/* Bottom Completion & Scenario Navigation Bar */}
       <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
         <div className="flex items-center space-x-3">
           <button
@@ -973,7 +1183,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
             className="flex items-center space-x-1 px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none text-slate-300 rounded-lg text-xs font-semibold border border-slate-700 transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>前のタスク</span>
+            <span>前の問題</span>
           </button>
 
           <button
@@ -981,7 +1191,7 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
             disabled={currentIndex >= totalQuestions - 1}
             className="flex items-center space-x-1 px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none text-slate-300 rounded-lg text-xs font-semibold border border-slate-700 transition cursor-pointer"
           >
-            <span>次のタスク</span>
+            <span>次の問題</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>

@@ -20073,17 +20073,17 @@
     "diagramKey": null
   },
   {
-    "id": "newsim_04_t1",
+    "id": "newsim_04",
     "questionNumber": 1,
     "scenarioId": 4,
     "scenarioTitle": "4.OSPF",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "4.OSPF",
-    "questionText": "【4.OSPF】\nタスク1\n・R1とR2でルータIDを設定する。\n・ルータIDは、両者を接続するリンク上の自分側インターフェースのIPアドレスを設定する。",
+    "questionText": "【4.OSPF】（全4タスク）\n・タスク1: ・R1とR2でルータIDを設定する。\n・タスク2: ・R1およびR3に接続するR2のインターフェースで、OSPFプライオリティを最大値に設定する。\n・タスク3: ・3台のルータがそれぞれのループバック1ネットワークをアドバタイズするように設定する。\n・タスク4: ・R1とR3間のリンクで、他のOSPFルーターを追加する機能を無効にします。",
     "diagramDescription": "4.OSPF のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_04",
     "commandOutputs": null,
@@ -20092,118 +20092,124 @@
       "R1(config)#router ospf 1",
       "R1(config-router)#router-id 10.10.12.1",
       "R2(config)#router ospf 1",
-      "R2(config-router)#router-id 10.10.12.2"
-    ],
-    "solution": "R1(config)#router ospf 1\nR1(config-router)#router-id 10.10.12.1\nR2(config)#router ospf 1\nR2(config-router)#router-id 10.10.12.2",
-    "verificationCommands": [
-      "clear ip ospf process",
-      "show ip ospf",
-      "clear ip ospf process",
-      "show ip ospf"
-    ],
-    "explanation": "セルフチェック（任意）\nR1#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR1#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.1\nR2#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR2#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.2"
-  },
-  {
-    "id": "newsim_04_t2",
-    "questionNumber": 2,
-    "scenarioId": 4,
-    "scenarioTitle": "4.OSPF",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "4.OSPF",
-    "questionText": "【4.OSPF】\nタスク2\n・R1およびR3に接続するR2のインターフェースで、OSPFプライオリティを最大値に設定する。\n・OSPF プロセスをクリアした後、設定を確認する。",
-    "diagramDescription": "4.OSPF のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_04",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R2(config-router)#router-id 10.10.12.2",
       "R2(config)#interface e1/0",
       "R2(config-if)#ip ospf priority 255",
       "R2(config-if)#exit",
       "R2(config)#interface e1/2",
       "R2(config-if)#ip ospf priority 255",
       "R2(config-if)#exit",
-      "R2#clear ip ospf process"
-    ],
-    "solution": "R2(config)#interface e1/0\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2(config)#interface e1/2\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2#clear ip ospf process",
-    "verificationCommands": [
-      "show ip ospf neighbor"
-    ],
-    "explanation": "Reset ALL OSPF processes? [no]: y\nR2#show ip ospf neighbor\n---\nNeighbor ID     Pri   State              Dead Time   Address      Interface\n10.10.12.1       1      FULL/ BDR     00:00:39     10.10.12.1   Ethernet1/0\n192.168.3.3     1      FULL/ BDR     00:00:39     10.10.23.3   Ethernet1/2"
-  },
-  {
-    "id": "newsim_04_t3",
-    "questionNumber": 3,
-    "scenarioId": 4,
-    "scenarioTitle": "4.OSPF",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "4.OSPF",
-    "questionText": "【4.OSPF】\nタスク3\n・3台のルータがそれぞれのループバック1ネットワークをアドバタイズするように設定する。\n・ホストワイルドカードマスクを使用する。",
-    "diagramDescription": "4.OSPF のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_04",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R2#clear ip ospf process",
       "R1(config)#router ospf 1",
       "R1(config-router)#network 192.168.1.1 0.0.0.0 area 0",
       "R2(config)#router ospf 1",
       "R2(config-router)#network 192.168.2.2 0.0.0.0 area 0",
       "R3(config)#router ospf 1",
-      "R3(config-router)#network 192.168.3.3 0.0.0.0 area 0"
-    ],
-    "solution": "R1(config)#router ospf 1\nR1(config-router)#network 192.168.1.1 0.0.0.0 area 0\nR2(config)#router ospf 1\nR2(config-router)#network 192.168.2.2 0.0.0.0 area 0\nR3(config)#router ospf 1\nR3(config-router)#network 192.168.3.3 0.0.0.0 area 0",
-    "verificationCommands": [
-      "show ip route ospf"
-    ],
-    "explanation": "※図の「L1」を参照\nセルフチェック（任意）\nR1#show ip route ospf\n---\n192.168.2.0/32 is subnetted, 1 subnets\nO   192.168.2.2 [110/2] via 10.10.12.2, 00:01:21, Ethernet1/0\n192.168.3.0/32 is subnetted, 1 subnets\nO   192.168.3.3 [110/2] via 10.10.13.3, 00:19:28, Ethernet1/1"
-  },
-  {
-    "id": "newsim_04_t4",
-    "questionNumber": 4,
-    "scenarioId": 4,
-    "scenarioTitle": "4.OSPF",
-    "taskNumber": 4,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "4.OSPF",
-    "questionText": "【4.OSPF】\nタスク4\n・R1とR3間のリンクで、他のOSPFルーターを追加する機能を無効にします。",
-    "diagramDescription": "4.OSPF のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_04",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R3(config-router)#network 192.168.3.3 0.0.0.0 area 0",
       "R1(config)#interface e1/1",
       "R1(config-if)#ip ospf network point-to-point",
       "R3(config)#interface e1/1",
       "R3(config-if)#ip ospf network point-to-point"
     ],
-    "solution": "R1(config)#interface e1/1\nR1(config-if)#ip ospf network point-to-point\nR3(config)#interface e1/1\nR3(config-if)#ip ospf network point-to-point",
+    "solution": "# --- タスク1 ---\nR1(config)#router ospf 1\nR1(config-router)#router-id 10.10.12.1\nR2(config)#router ospf 1\nR2(config-router)#router-id 10.10.12.2\n\n# --- タスク2 ---\nR2(config)#interface e1/0\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2(config)#interface e1/2\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2#clear ip ospf process\n\n# --- タスク3 ---\nR1(config)#router ospf 1\nR1(config-router)#network 192.168.1.1 0.0.0.0 area 0\nR2(config)#router ospf 1\nR2(config-router)#network 192.168.2.2 0.0.0.0 area 0\nR3(config)#router ospf 1\nR3(config-router)#network 192.168.3.3 0.0.0.0 area 0\n\n# --- タスク4 ---\nR1(config)#interface e1/1\nR1(config-if)#ip ospf network point-to-point\nR3(config)#interface e1/1\nR3(config-if)#ip ospf network point-to-point",
     "verificationCommands": [
-      "show ip ospf neighbor"
+      "clear ip ospf process",
+      "show ip ospf",
+      "show ip ospf neighbor",
+      "show ip route ospf"
     ],
-    "explanation": "＊問題文の意味:DR/BDRの選出を行わないよう、ネットワークタイプをポイントツーポイントに変更する\nセルフチェック（任意）\nR1#show ip ospf neighbor\n---\nNeighbor ID     Pri     State            Dead Time    Address         Interface\n192.168.3.3      0      FULL/－       00:00:37        10.10.13.3      Ethernet1/1\n＊Priorityが「0」になっていることを確認する。"
+    "explanation": "【タスク1】\nセルフチェック（任意）\nR1#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR1#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.1\nR2#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR2#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.2\n\n【タスク2】\nReset ALL OSPF processes? [no]: y\nR2#show ip ospf neighbor\n---\nNeighbor ID     Pri   State              Dead Time   Address      Interface\n10.10.12.1       1      FULL/ BDR     00:00:39     10.10.12.1   Ethernet1/0\n192.168.3.3     1      FULL/ BDR     00:00:39     10.10.23.3   Ethernet1/2\n\n【タスク3】\n※図の「L1」を参照\nセルフチェック（任意）\nR1#show ip route ospf\n---\n192.168.2.0/32 is subnetted, 1 subnets\nO   192.168.2.2 [110/2] via 10.10.12.2, 00:01:21, Ethernet1/0\n192.168.3.0/32 is subnetted, 1 subnets\nO   192.168.3.3 [110/2] via 10.10.13.3, 00:19:28, Ethernet1/1\n\n【タスク4】\n＊問題文の意味:DR/BDRの選出を行わないよう、ネットワークタイプをポイントツーポイントに変更する\nセルフチェック（任意）\nR1#show ip ospf neighbor\n---\nNeighbor ID     Pri     State            Dead Time    Address         Interface\n192.168.3.3      0      FULL/－       00:00:37        10.10.13.3      Ethernet1/1\n＊Priorityが「0」になっていることを確認する。",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\n・R1とR2でルータIDを設定する。\n・ルータIDは、両者を接続するリンク上の自分側インターフェースのIPアドレスを設定する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#router ospf 1",
+          "R1(config-router)#router-id 10.10.12.1",
+          "R2(config)#router ospf 1",
+          "R2(config-router)#router-id 10.10.12.2"
+        ],
+        "solution": "R1(config)#router ospf 1\nR1(config-router)#router-id 10.10.12.1\nR2(config)#router ospf 1\nR2(config-router)#router-id 10.10.12.2",
+        "verificationCommands": [
+          "clear ip ospf process",
+          "show ip ospf",
+          "clear ip ospf process",
+          "show ip ospf"
+        ],
+        "explanation": "セルフチェック（任意）\nR1#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR1#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.1\nR2#clear ip ospf process\nReset ALL OSPF processes? [no]: y\n↓\nR2#show ip ospf\n---\nRouting Process \"ospf 1\" with ID 10.10.12.2"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n・R1およびR3に接続するR2のインターフェースで、OSPFプライオリティを最大値に設定する。\n・OSPF プロセスをクリアした後、設定を確認する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R2(config)#interface e1/0",
+          "R2(config-if)#ip ospf priority 255",
+          "R2(config-if)#exit",
+          "R2(config)#interface e1/2",
+          "R2(config-if)#ip ospf priority 255",
+          "R2(config-if)#exit",
+          "R2#clear ip ospf process"
+        ],
+        "solution": "R2(config)#interface e1/0\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2(config)#interface e1/2\nR2(config-if)#ip ospf priority 255\nR2(config-if)#exit\nR2#clear ip ospf process",
+        "verificationCommands": [
+          "show ip ospf neighbor"
+        ],
+        "explanation": "Reset ALL OSPF processes? [no]: y\nR2#show ip ospf neighbor\n---\nNeighbor ID     Pri   State              Dead Time   Address      Interface\n10.10.12.1       1      FULL/ BDR     00:00:39     10.10.12.1   Ethernet1/0\n192.168.3.3     1      FULL/ BDR     00:00:39     10.10.23.3   Ethernet1/2"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\n・3台のルータがそれぞれのループバック1ネットワークをアドバタイズするように設定する。\n・ホストワイルドカードマスクを使用する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#router ospf 1",
+          "R1(config-router)#network 192.168.1.1 0.0.0.0 area 0",
+          "R2(config)#router ospf 1",
+          "R2(config-router)#network 192.168.2.2 0.0.0.0 area 0",
+          "R3(config)#router ospf 1",
+          "R3(config-router)#network 192.168.3.3 0.0.0.0 area 0"
+        ],
+        "solution": "R1(config)#router ospf 1\nR1(config-router)#network 192.168.1.1 0.0.0.0 area 0\nR2(config)#router ospf 1\nR2(config-router)#network 192.168.2.2 0.0.0.0 area 0\nR3(config)#router ospf 1\nR3(config-router)#network 192.168.3.3 0.0.0.0 area 0",
+        "verificationCommands": [
+          "show ip route ospf"
+        ],
+        "explanation": "※図の「L1」を参照\nセルフチェック（任意）\nR1#show ip route ospf\n---\n192.168.2.0/32 is subnetted, 1 subnets\nO   192.168.2.2 [110/2] via 10.10.12.2, 00:01:21, Ethernet1/0\n192.168.3.0/32 is subnetted, 1 subnets\nO   192.168.3.3 [110/2] via 10.10.13.3, 00:19:28, Ethernet1/1"
+      },
+      {
+        "taskNumber": 4,
+        "title": "タスク4",
+        "questionText": "タスク4\n・R1とR3間のリンクで、他のOSPFルーターを追加する機能を無効にします。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#interface e1/1",
+          "R1(config-if)#ip ospf network point-to-point",
+          "R3(config)#interface e1/1",
+          "R3(config-if)#ip ospf network point-to-point"
+        ],
+        "solution": "R1(config)#interface e1/1\nR1(config-if)#ip ospf network point-to-point\nR3(config)#interface e1/1\nR3(config-if)#ip ospf network point-to-point",
+        "verificationCommands": [
+          "show ip ospf neighbor"
+        ],
+        "explanation": "＊問題文の意味:DR/BDRの選出を行わないよう、ネットワークタイプをポイントツーポイントに変更する\nセルフチェック（任意）\nR1#show ip ospf neighbor\n---\nNeighbor ID     Pri     State            Dead Time    Address         Interface\n192.168.3.3      0      FULL/－       00:00:37        10.10.13.3      Ethernet1/1\n＊Priorityが「0」になっていることを確認する。"
+      }
+    ]
   },
   {
-    "id": "newsim_05_t1",
-    "questionNumber": 5,
+    "id": "newsim_05",
+    "questionNumber": 2,
     "scenarioId": 5,
     "scenarioTitle": "5.LACP",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "5.LACP",
-    "questionText": "【5.LACP】\nタスク1\n・SW1とSW2の間にLACP EtherChannel を設定する\n・両SWのFa0/1 および Fa0/2 を使用する\n・番号は 44 にする\n・LACP モードは両端で一致させる\n・EtherChannel をトランクリンクとして設定する\n・トランクリンクを 802.1q タグで設定する",
+    "questionText": "【5.LACP】（全2タスク）\n・タスク1: ・SW1とSW2の間にLACP EtherChannel を設定する\n・タスク2: ・VLAN「MONITORING」を EtherChannel のタグなし VLAN として設定する",
     "diagramDescription": "5.LACP のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_05",
     "commandOutputs": null,
@@ -20220,57 +20226,79 @@
       "SW2(config-if-range)#no shutdown",
       "SW2(config)#interface port-channel 44",
       "SW2(config-if)#switchport trunk encapsulation dot1q",
-      "SW2(config-if)#switchport mode trunk"
-    ],
-    "solution": "SW1(config)#interface range Fa0/1 - 2\nSW1(config-if-range)#channel-group 44 mode active\nSW1(config-if-range)#no shutdown\nSW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk encapsulation dot1q\nSW1(config-if)#switchport mode trunk\nSW2(config)#interface range Fa0/1 - 2\nSW2(config-if-range)#channel-group 44 mode active\nSW2(config-if-range)#no shutdown\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk encapsulation dot1q\nSW2(config-if)#switchport mode trunk",
-    "verificationCommands": [
-      "show etherchannel summary",
-      "show etherchannel summary",
-      "show interfaces trunk"
-    ],
-    "explanation": "＊両端で一致＝activeモード（on はLACPのモードではないためNG）\n＊active/passiveで出題されることもある\nセルフチェック（任意）\nSW1#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\nSW2#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\n＊SU:SはLayer2、Uはin Useの意味\n＊P:Port-channelに正常に参加している状態\nセルフチェック（任意）\nSW1,2# show interfaces trunk\n---\nPort        Mode       Encapsulation      Status        Native vlan\nPo44        on           802.1q             trunking    1"
-  },
-  {
-    "id": "newsim_05_t2",
-    "questionNumber": 6,
-    "scenarioId": 5,
-    "scenarioTitle": "5.LACP",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "5.LACP",
-    "questionText": "【5.LACP】\nタスク2\n・VLAN「MONITORING」を EtherChannel のタグなし VLAN として設定する\n①まず、「MONITORING」というVLANが何番であるか確認する。\n②VLAN 746 をネイティブVLANとして設定する",
-    "diagramDescription": "5.LACP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_05",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config-if)#switchport mode trunk",
       "SW1(config)#interface port-channel 44",
       "SW1(config-if)#switchport trunk native vlan 746",
       "SW2(config)#interface port-channel 44",
       "SW2(config-if)#switchport trunk native vlan 746"
     ],
-    "solution": "SW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk native vlan 746\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk native vlan 746",
+    "solution": "# --- タスク1 ---\nSW1(config)#interface range Fa0/1 - 2\nSW1(config-if-range)#channel-group 44 mode active\nSW1(config-if-range)#no shutdown\nSW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk encapsulation dot1q\nSW1(config-if)#switchport mode trunk\nSW2(config)#interface range Fa0/1 - 2\nSW2(config-if-range)#channel-group 44 mode active\nSW2(config-if-range)#no shutdown\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk encapsulation dot1q\nSW2(config-if)#switchport mode trunk\n\n# --- タスク2 ---\nSW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk native vlan 746\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk native vlan 746",
     "verificationCommands": [
-      "show vlan brief",
-      "show interfaces trunk"
+      "show etherchannel summary",
+      "show interfaces trunk",
+      "show vlan brief"
     ],
-    "explanation": "SW1#show vlan brief\n---\nVLAN   Name              Status\n746     MONITORING    active\n＊746番ということが分かった\nセルフチェック（任意）\nSW1,2# show interfaces trunk\nPort        Mode      Encapsulation   Status        Native vlan\nPo44        on          802.1q             trunking        746\n設定を保存する\nSW1,2#copy run start"
+    "explanation": "【タスク1】\n＊両端で一致＝activeモード（on はLACPのモードではないためNG）\n＊active/passiveで出題されることもある\nセルフチェック（任意）\nSW1#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\nSW2#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\n＊SU:SはLayer2、Uはin Useの意味\n＊P:Port-channelに正常に参加している状態\nセルフチェック（任意）\nSW1,2# show interfaces trunk\n---\nPort        Mode       Encapsulation      Status        Native vlan\nPo44        on           802.1q             trunking    1\n\n【タスク2】\nSW1#show vlan brief\n---\nVLAN   Name              Status\n746     MONITORING    active\n＊746番ということが分かった\nセルフチェック（任意）\nSW1,2# show interfaces trunk\nPort        Mode      Encapsulation   Status        Native vlan\nPo44        on          802.1q             trunking        746\n設定を保存する\nSW1,2#copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\n・SW1とSW2の間にLACP EtherChannel を設定する\n・両SWのFa0/1 および Fa0/2 を使用する\n・番号は 44 にする\n・LACP モードは両端で一致させる\n・EtherChannel をトランクリンクとして設定する\n・トランクリンクを 802.1q タグで設定する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)#interface range Fa0/1 - 2",
+          "SW1(config-if-range)#channel-group 44 mode active",
+          "SW1(config-if-range)#no shutdown",
+          "SW1(config)#interface port-channel 44",
+          "SW1(config-if)#switchport trunk encapsulation dot1q",
+          "SW1(config-if)#switchport mode trunk",
+          "SW2(config)#interface range Fa0/1 - 2",
+          "SW2(config-if-range)#channel-group 44 mode active",
+          "SW2(config-if-range)#no shutdown",
+          "SW2(config)#interface port-channel 44",
+          "SW2(config-if)#switchport trunk encapsulation dot1q",
+          "SW2(config-if)#switchport mode trunk"
+        ],
+        "solution": "SW1(config)#interface range Fa0/1 - 2\nSW1(config-if-range)#channel-group 44 mode active\nSW1(config-if-range)#no shutdown\nSW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk encapsulation dot1q\nSW1(config-if)#switchport mode trunk\nSW2(config)#interface range Fa0/1 - 2\nSW2(config-if-range)#channel-group 44 mode active\nSW2(config-if-range)#no shutdown\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk encapsulation dot1q\nSW2(config-if)#switchport mode trunk",
+        "verificationCommands": [
+          "show etherchannel summary",
+          "show etherchannel summary",
+          "show interfaces trunk"
+        ],
+        "explanation": "＊両端で一致＝activeモード（on はLACPのモードではないためNG）\n＊active/passiveで出題されることもある\nセルフチェック（任意）\nSW1#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\nSW2#show etherchannel summary\n---\nGroup  Port-channel  Protocol    Ports\n44       Po44(SU)       LACP        Fa0/1(P) Fa0/2(P)\n＊SU:SはLayer2、Uはin Useの意味\n＊P:Port-channelに正常に参加している状態\nセルフチェック（任意）\nSW1,2# show interfaces trunk\n---\nPort        Mode       Encapsulation      Status        Native vlan\nPo44        on           802.1q             trunking    1"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n・VLAN「MONITORING」を EtherChannel のタグなし VLAN として設定する\n①まず、「MONITORING」というVLANが何番であるか確認する。\n②VLAN 746 をネイティブVLANとして設定する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)#interface port-channel 44",
+          "SW1(config-if)#switchport trunk native vlan 746",
+          "SW2(config)#interface port-channel 44",
+          "SW2(config-if)#switchport trunk native vlan 746"
+        ],
+        "solution": "SW1(config)#interface port-channel 44\nSW1(config-if)#switchport trunk native vlan 746\nSW2(config)#interface port-channel 44\nSW2(config-if)#switchport trunk native vlan 746",
+        "verificationCommands": [
+          "show vlan brief",
+          "show interfaces trunk"
+        ],
+        "explanation": "SW1#show vlan brief\n---\nVLAN   Name              Status\n746     MONITORING    active\n＊746番ということが分かった\nセルフチェック（任意）\nSW1,2# show interfaces trunk\nPort        Mode      Encapsulation   Status        Native vlan\nPo44        on          802.1q             trunking        746\n設定を保存する\nSW1,2#copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_08_t1",
-    "questionNumber": 7,
+    "id": "newsim_08",
+    "questionNumber": 3,
     "scenarioId": 8,
     "scenarioTitle": "8.名前付きアクセスリストとポートセキュリティ",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "8.名前付きアクセスリストとポートセキュリティ",
-    "questionText": "【8.名前付きアクセスリストとポートセキュリティ】\nタスク1\nSW101で、VTY 0～4 経由のTelnetアクセスを許可するローカルユーザーを設定する。\n・ユーザー名: support\n・パスワード: max2learn\n・権限レベル: 特権EXECモード",
+    "questionText": "【8.名前付きアクセスリストとポートセキュリティ】（全3タスク）\n・タスク1: SW101で、VTY 0～4 経由のTelnetアクセスを許可するローカルユーザーを設定する。\n・タスク2: SW101に名前付き拡張ACL「ENT_ACL」を設定する\n・タスク3: SW102 の Fa0/1 にセキュリティを設定する。",
     "diagramDescription": "8.名前付きアクセスリストとポートセキュリティ のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_08",
     "commandOutputs": null,
@@ -20280,31 +20308,7 @@
       "SW101(config)# line vty 0 4",
       "SW101(config-line)# transport input telnet",
       "SW101(config-line)# login local",
-      "SW101(config-line)# end"
-    ],
-    "solution": "SW101(config)# username support privilege 15 password max2learn\nSW101(config)# line vty 0 4\nSW101(config-line)# transport input telnet\nSW101(config-line)# login local\nSW101(config-line)# end",
-    "verificationCommands": [
-      "show run"
-    ],
-    "explanation": "＊特権EXECモード＝15\nセルフチェック（任意）\nSW101#show run\n---\nusername support privilege 15 password 0 max2learn\nPCからSW101へtelnetする\nC:\\>telnet 192.168.100.1\nUsername:support\nPassword:max2learn\nSW101#"
-  },
-  {
-    "id": "newsim_08_t2",
-    "questionNumber": 8,
-    "scenarioId": 8,
-    "scenarioTitle": "8.名前付きアクセスリストとポートセキュリティ",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "8.名前付きアクセスリストとポートセキュリティ",
-    "questionText": "【8.名前付きアクセスリストとポートセキュリティ】\nタスク2\nSW101に名前付き拡張ACL「ENT_ACL」を設定する\n・PC2（192.168.200.10）からPC1（192.168.100.10）へのpingを拒否する\n・PC2（192.168.200.10）からSW101管理IP（192.168.100.1）へのtelnetのみを許可する\n・VLAN 200上のPC2以外の端末からのtelnetをすべて拒否する\nその他のVLAN 200からのその他すべての通信を許可する\n①事前にSW101の管理IPを確認する\n②ACL作成\n③VLAN200にインバウンドで適用する",
-    "diagramDescription": "8.名前付きアクセスリストとポートセキュリティ のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_08",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW101(config-line)# end",
       "SW101(config)#ip access-list extended ENT_ACL",
       "SW101(config-ext-nacl)#deny icmp host 192.168.200.10 host 192.168.100.10 echo",
       "SW101(config-ext-nacl)#permit tcp host 192.168.200.10 host 192.168.100.1 eq telnet",
@@ -20313,34 +20317,7 @@
       "SW101(config-ext-nacl)#end",
       "SW101(config)# interface vlan 200",
       "SW101(config-if)# ip access-group ENT_ACL in",
-      "SW101(config-if)# end"
-    ],
-    "solution": "SW101(config)#ip access-list extended ENT_ACL\nSW101(config-ext-nacl)#deny icmp host 192.168.200.10 host 192.168.100.10 echo\nSW101(config-ext-nacl)#permit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\nSW101(config-ext-nacl)#deny tcp 192.168.200.0 0.0.0.255 any eq telnet\nSW101(config-ext-nacl)#permit ip 192.168.200.0 0.0.0.255 any\nSW101(config-ext-nacl)#end\nSW101(config)# interface vlan 200\nSW101(config-if)# ip access-group ENT_ACL in\nSW101(config-if)# end",
-    "verificationCommands": [
-      "show ip interface brief",
-      "show run",
-      "show run",
-      "show ip interface"
-    ],
-    "explanation": "SW101# show ip interface brief\n---\nInterface        IP-Address\nVlan100          192.168.100.1\nSW101#show run\n---\ninterface Vlan100\nip address 192.168.100.1 255.255.255.0\n＊どちらでもOK\n＊VLAN200のサブネットマスクは「/24」である\nセルフチェック（任意）\nSW101# show run\n---\nip access-list extended ENT_ACL\ndeny icmp host 192.168.200.10 host 192.168.100.10 echo\npermit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\ndeny tcp 192.168.200.0 0.0.0.255 any eq telnet\npermit ip 192.168.200.0 0.0.0.255 any\nSW101# show ip interface\n---\nVlan200\nInbound access list is ENT_ACL\n＊パケトレでは not set と表示されることがあるが、バグであり実際は適用されている\n解説\n・extended:拡張ACL ＊標準ならstandard\n・echo（エコー要求）、Echo Reply（エコー応答）\n・「eq 23」は「telnet」でも良い（正確にはtelnetと書けばeq 23に内部で変換してくれる）\n※番号誤りの可能性があるので、eq telnetと書いた方が良いかも。可読性的にも。\n・permit（パーミット）:許可、deny（ディナイ）:拒否\n・host の代わりに「192.168.200.10 0.0.0.0」と書いても同じ意味になる\n・any:どこの宛先に対しても／どの送信元からも\n・ip:\"すべてのネットワーク トラフィックを\"。つまりTCPもUDPもICMPが含まれている。\n補足\nicmp/echoとか、tcp/eq telnetとか\n・組み合わせで覚えましょう。\n・「プロトコル（tcp,udp,icmp）の、○番ポートをpermit/denyというイメージ。\nたとえばicmpだけを書いて、echoを指定しないと、 ICMP全種類が対象になってしまう。\n・ICMPのときは、eqは付けない。tcpやudpのときは必要。\n・eqが付くのはtcpまたはudpだけ。ipやicmpには付かない。"
-  },
-  {
-    "id": "newsim_08_t3",
-    "questionNumber": 9,
-    "scenarioId": 8,
-    "scenarioTitle": "8.名前付きアクセスリストとポートセキュリティ",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "8.名前付きアクセスリストとポートセキュリティ",
-    "questionText": "【8.名前付きアクセスリストとポートセキュリティ】\nタスク3\nSW102 の Fa0/1 にセキュリティを設定する。\n・セキュアMACアドレス最大数:4\n・最大数超過時:パケット破棄（通知なし）\n・セキュアMACアドレスを動的学習",
-    "diagramDescription": "8.名前付きアクセスリストとポートセキュリティ のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_08",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW101(config-if)# end",
       "SW102(config)# interface Fa0/1",
       "SW102(config-if)# switchport port-security",
       "SW102(config-if)# switchport port-security maximum 4",
@@ -20352,24 +20329,94 @@
       "SW101# copy run start",
       "SW102# copy run start"
     ],
-    "solution": "SW102(config)# interface Fa0/1\nSW102(config-if)# switchport port-security\nSW102(config-if)# switchport port-security maximum 4\nSW102(config-if)# switchport port-security violation protect\nSW102(config-if)# switchport port-security mac-address sticky\nSW102(config-if)# end\nSW102(config-if)#switchport port-security ?\nSW102(config-if)#switchport port-security violation ?\nSW101# copy run start\nSW102# copy run start",
+    "solution": "# --- タスク1 ---\nSW101(config)# username support privilege 15 password max2learn\nSW101(config)# line vty 0 4\nSW101(config-line)# transport input telnet\nSW101(config-line)# login local\nSW101(config-line)# end\n\n# --- タスク2 ---\nSW101(config)#ip access-list extended ENT_ACL\nSW101(config-ext-nacl)#deny icmp host 192.168.200.10 host 192.168.100.10 echo\nSW101(config-ext-nacl)#permit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\nSW101(config-ext-nacl)#deny tcp 192.168.200.0 0.0.0.255 any eq telnet\nSW101(config-ext-nacl)#permit ip 192.168.200.0 0.0.0.255 any\nSW101(config-ext-nacl)#end\nSW101(config)# interface vlan 200\nSW101(config-if)# ip access-group ENT_ACL in\nSW101(config-if)# end\n\n# --- タスク3 ---\nSW102(config)# interface Fa0/1\nSW102(config-if)# switchport port-security\nSW102(config-if)# switchport port-security maximum 4\nSW102(config-if)# switchport port-security violation protect\nSW102(config-if)# switchport port-security mac-address sticky\nSW102(config-if)# end\nSW102(config-if)#switchport port-security ?\nSW102(config-if)#switchport port-security violation ?\nSW101# copy run start\nSW102# copy run start",
     "verificationCommands": [
-      "show run"
+      "show run",
+      "show ip interface brief",
+      "show ip interface"
     ],
-    "explanation": "解説\n・switchport port-security は、ポートセキュリティ自体を有効にするために必要\n・violation:バイオレーションモードには、protect（破棄/通知なし）、restrict（破棄/通知あり）、\nshutdown（shutdownとなる/通知あり）がある。protect:通知がないので気づけない。restrict:実務では妥\n当、shutdown（復旧するには作業が必要なので面倒）。\n・mac-address sticky:動的学習したMACアドレスをセキュアMACとして登録する。copy run startすれば、\n再起動しても学習内容が残る。\n・maximum 4:手動登録数＋stickyで学習した送信元MACアドレス数の合計が最大4つになるまで、通信を許\n可する。\n・switchport port-security を設定すれば、あとの3つ（maximum／violation／mac-address sticky）は順不\n同でよい\nセルフチェック（任意）\nSW102# show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 200\nswitchport mode access\nswitchport port-security\nswitchport port-security maximum 4\nswitchport port-security mac-address sticky\nswitchport port-security violation protect\n＊「mode access」は事前に設定されている\nご参考）「?」をしたとき\naging      Port-security aging commands\nmac-address   Secure mac address  ←これ\nmaximum    Max secure addresses  ←これ\nviolation     Security violation mode  ←これ\nprotect   Security violation protect mode  ←これ（通知なし）\nrestrict   Security violation restrict mode\nshutdown Security violation shutdown mode\n設定を保存する"
+    "explanation": "【タスク1】\n＊特権EXECモード＝15\nセルフチェック（任意）\nSW101#show run\n---\nusername support privilege 15 password 0 max2learn\nPCからSW101へtelnetする\nC:\\>telnet 192.168.100.1\nUsername:support\nPassword:max2learn\nSW101#\n\n【タスク2】\nSW101# show ip interface brief\n---\nInterface        IP-Address\nVlan100          192.168.100.1\nSW101#show run\n---\ninterface Vlan100\nip address 192.168.100.1 255.255.255.0\n＊どちらでもOK\n＊VLAN200のサブネットマスクは「/24」である\nセルフチェック（任意）\nSW101# show run\n---\nip access-list extended ENT_ACL\ndeny icmp host 192.168.200.10 host 192.168.100.10 echo\npermit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\ndeny tcp 192.168.200.0 0.0.0.255 any eq telnet\npermit ip 192.168.200.0 0.0.0.255 any\nSW101# show ip interface\n---\nVlan200\nInbound access list is ENT_ACL\n＊パケトレでは not set と表示されることがあるが、バグであり実際は適用されている\n解説\n・extended:拡張ACL ＊標準ならstandard\n・echo（エコー要求）、Echo Reply（エコー応答）\n・「eq 23」は「telnet」でも良い（正確にはtelnetと書けばeq 23に内部で変換してくれる）\n※番号誤りの可能性があるので、eq telnetと書いた方が良いかも。可読性的にも。\n・permit（パーミット）:許可、deny（ディナイ）:拒否\n・host の代わりに「192.168.200.10 0.0.0.0」と書いても同じ意味になる\n・any:どこの宛先に対しても／どの送信元からも\n・ip:\"すべてのネットワーク トラフィックを\"。つまりTCPもUDPもICMPが含まれている。\n補足\nicmp/echoとか、tcp/eq telnetとか\n・組み合わせで覚えましょう。\n・「プロトコル（tcp,udp,icmp）の、○番ポートをpermit/denyというイメージ。\nたとえばicmpだけを書いて、echoを指定しないと、 ICMP全種類が対象になってしまう。\n・ICMPのときは、eqは付けない。tcpやudpのときは必要。\n・eqが付くのはtcpまたはudpだけ。ipやicmpには付かない。\n\n【タスク3】\n解説\n・switchport port-security は、ポートセキュリティ自体を有効にするために必要\n・violation:バイオレーションモードには、protect（破棄/通知なし）、restrict（破棄/通知あり）、\nshutdown（shutdownとなる/通知あり）がある。protect:通知がないので気づけない。restrict:実務では妥\n当、shutdown（復旧するには作業が必要なので面倒）。\n・mac-address sticky:動的学習したMACアドレスをセキュアMACとして登録する。copy run startすれば、\n再起動しても学習内容が残る。\n・maximum 4:手動登録数＋stickyで学習した送信元MACアドレス数の合計が最大4つになるまで、通信を許\n可する。\n・switchport port-security を設定すれば、あとの3つ（maximum／violation／mac-address sticky）は順不\n同でよい\nセルフチェック（任意）\nSW102# show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 200\nswitchport mode access\nswitchport port-security\nswitchport port-security maximum 4\nswitchport port-security mac-address sticky\nswitchport port-security violation protect\n＊「mode access」は事前に設定されている\nご参考）「?」をしたとき\naging      Port-security aging commands\nmac-address   Secure mac address  ←これ\nmaximum    Max secure addresses  ←これ\nviolation     Security violation mode  ←これ\nprotect   Security violation protect mode  ←これ（通知なし）\nrestrict   Security violation restrict mode\nshutdown Security violation shutdown mode\n設定を保存する",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\nSW101で、VTY 0～4 経由のTelnetアクセスを許可するローカルユーザーを設定する。\n・ユーザー名: support\n・パスワード: max2learn\n・権限レベル: 特権EXECモード",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW101(config)# username support privilege 15 password max2learn",
+          "SW101(config)# line vty 0 4",
+          "SW101(config-line)# transport input telnet",
+          "SW101(config-line)# login local",
+          "SW101(config-line)# end"
+        ],
+        "solution": "SW101(config)# username support privilege 15 password max2learn\nSW101(config)# line vty 0 4\nSW101(config-line)# transport input telnet\nSW101(config-line)# login local\nSW101(config-line)# end",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "＊特権EXECモード＝15\nセルフチェック（任意）\nSW101#show run\n---\nusername support privilege 15 password 0 max2learn\nPCからSW101へtelnetする\nC:\\>telnet 192.168.100.1\nUsername:support\nPassword:max2learn\nSW101#"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\nSW101に名前付き拡張ACL「ENT_ACL」を設定する\n・PC2（192.168.200.10）からPC1（192.168.100.10）へのpingを拒否する\n・PC2（192.168.200.10）からSW101管理IP（192.168.100.1）へのtelnetのみを許可する\n・VLAN 200上のPC2以外の端末からのtelnetをすべて拒否する\nその他のVLAN 200からのその他すべての通信を許可する\n①事前にSW101の管理IPを確認する\n②ACL作成\n③VLAN200にインバウンドで適用する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW101(config)#ip access-list extended ENT_ACL",
+          "SW101(config-ext-nacl)#deny icmp host 192.168.200.10 host 192.168.100.10 echo",
+          "SW101(config-ext-nacl)#permit tcp host 192.168.200.10 host 192.168.100.1 eq telnet",
+          "SW101(config-ext-nacl)#deny tcp 192.168.200.0 0.0.0.255 any eq telnet",
+          "SW101(config-ext-nacl)#permit ip 192.168.200.0 0.0.0.255 any",
+          "SW101(config-ext-nacl)#end",
+          "SW101(config)# interface vlan 200",
+          "SW101(config-if)# ip access-group ENT_ACL in",
+          "SW101(config-if)# end"
+        ],
+        "solution": "SW101(config)#ip access-list extended ENT_ACL\nSW101(config-ext-nacl)#deny icmp host 192.168.200.10 host 192.168.100.10 echo\nSW101(config-ext-nacl)#permit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\nSW101(config-ext-nacl)#deny tcp 192.168.200.0 0.0.0.255 any eq telnet\nSW101(config-ext-nacl)#permit ip 192.168.200.0 0.0.0.255 any\nSW101(config-ext-nacl)#end\nSW101(config)# interface vlan 200\nSW101(config-if)# ip access-group ENT_ACL in\nSW101(config-if)# end",
+        "verificationCommands": [
+          "show ip interface brief",
+          "show run",
+          "show run",
+          "show ip interface"
+        ],
+        "explanation": "SW101# show ip interface brief\n---\nInterface        IP-Address\nVlan100          192.168.100.1\nSW101#show run\n---\ninterface Vlan100\nip address 192.168.100.1 255.255.255.0\n＊どちらでもOK\n＊VLAN200のサブネットマスクは「/24」である\nセルフチェック（任意）\nSW101# show run\n---\nip access-list extended ENT_ACL\ndeny icmp host 192.168.200.10 host 192.168.100.10 echo\npermit tcp host 192.168.200.10 host 192.168.100.1 eq telnet\ndeny tcp 192.168.200.0 0.0.0.255 any eq telnet\npermit ip 192.168.200.0 0.0.0.255 any\nSW101# show ip interface\n---\nVlan200\nInbound access list is ENT_ACL\n＊パケトレでは not set と表示されることがあるが、バグであり実際は適用されている\n解説\n・extended:拡張ACL ＊標準ならstandard\n・echo（エコー要求）、Echo Reply（エコー応答）\n・「eq 23」は「telnet」でも良い（正確にはtelnetと書けばeq 23に内部で変換してくれる）\n※番号誤りの可能性があるので、eq telnetと書いた方が良いかも。可読性的にも。\n・permit（パーミット）:許可、deny（ディナイ）:拒否\n・host の代わりに「192.168.200.10 0.0.0.0」と書いても同じ意味になる\n・any:どこの宛先に対しても／どの送信元からも\n・ip:\"すべてのネットワーク トラフィックを\"。つまりTCPもUDPもICMPが含まれている。\n補足\nicmp/echoとか、tcp/eq telnetとか\n・組み合わせで覚えましょう。\n・「プロトコル（tcp,udp,icmp）の、○番ポートをpermit/denyというイメージ。\nたとえばicmpだけを書いて、echoを指定しないと、 ICMP全種類が対象になってしまう。\n・ICMPのときは、eqは付けない。tcpやudpのときは必要。\n・eqが付くのはtcpまたはudpだけ。ipやicmpには付かない。"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nSW102 の Fa0/1 にセキュリティを設定する。\n・セキュアMACアドレス最大数:4\n・最大数超過時:パケット破棄（通知なし）\n・セキュアMACアドレスを動的学習",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW102(config)# interface Fa0/1",
+          "SW102(config-if)# switchport port-security",
+          "SW102(config-if)# switchport port-security maximum 4",
+          "SW102(config-if)# switchport port-security violation protect",
+          "SW102(config-if)# switchport port-security mac-address sticky",
+          "SW102(config-if)# end",
+          "SW102(config-if)#switchport port-security ?",
+          "SW102(config-if)#switchport port-security violation ?",
+          "SW101# copy run start",
+          "SW102# copy run start"
+        ],
+        "solution": "SW102(config)# interface Fa0/1\nSW102(config-if)# switchport port-security\nSW102(config-if)# switchport port-security maximum 4\nSW102(config-if)# switchport port-security violation protect\nSW102(config-if)# switchport port-security mac-address sticky\nSW102(config-if)# end\nSW102(config-if)#switchport port-security ?\nSW102(config-if)#switchport port-security violation ?\nSW101# copy run start\nSW102# copy run start",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "解説\n・switchport port-security は、ポートセキュリティ自体を有効にするために必要\n・violation:バイオレーションモードには、protect（破棄/通知なし）、restrict（破棄/通知あり）、\nshutdown（shutdownとなる/通知あり）がある。protect:通知がないので気づけない。restrict:実務では妥\n当、shutdown（復旧するには作業が必要なので面倒）。\n・mac-address sticky:動的学習したMACアドレスをセキュアMACとして登録する。copy run startすれば、\n再起動しても学習内容が残る。\n・maximum 4:手動登録数＋stickyで学習した送信元MACアドレス数の合計が最大4つになるまで、通信を許\n可する。\n・switchport port-security を設定すれば、あとの3つ（maximum／violation／mac-address sticky）は順不\n同でよい\nセルフチェック（任意）\nSW102# show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 200\nswitchport mode access\nswitchport port-security\nswitchport port-security maximum 4\nswitchport port-security mac-address sticky\nswitchport port-security violation protect\n＊「mode access」は事前に設定されている\nご参考）「?」をしたとき\naging      Port-security aging commands\nmac-address   Secure mac address  ←これ\nmaximum    Max secure addresses  ←これ\nviolation     Security violation mode  ←これ\nprotect   Security violation protect mode  ←これ（通知なし）\nrestrict   Security violation restrict mode\nshutdown Security violation shutdown mode\n設定を保存する"
+      }
+    ]
   },
   {
-    "id": "newsim_10_t1",
-    "questionNumber": 10,
+    "id": "newsim_10",
+    "questionNumber": 4,
     "scenarioId": 10,
     "scenarioTitle": "10.VLAN と CDP",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "10.VLAN と CDP",
-    "questionText": "【10.VLAN と CDP】\nHost           VLAN       IP Address\n               PC1          Default      10.10.1.10\n              Server          20         10.20.1.10\n               PC3            30         10.30.1.10\n          各ポートは1つのVLANのみを許可する\n\nタスク1\nPC3が接続するスイッチポートにVLAN30を作成し、名前を「SALES」にする。",
+    "questionText": "【10.VLAN と CDP】（全4タスク）\n・タスク1: Host           VLAN       IP Address\n・タスク2: Serverに接続するスイッチポートを設定する\n・タスク3: PC3に接続するスイッチポートを構成する\n・タスク4: R1のみがシスコ独自のネイバー探索プロトコルでSW1を検出し、ネットワーク上の他のすべてのデバイスは",
     "diagramDescription": "10.VLAN と CDP のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_10",
     "commandOutputs": null,
@@ -20377,83 +20424,15 @@
     "correctAnswers": [
       "SW2(config)# vlan 30",
       "SW2(config-vlan)# name SALES",
-      "SW2(config-vlan)#exit"
-    ],
-    "solution": "SW2(config)# vlan 30\nSW2(config-vlan)# name SALES\nSW2(config-vlan)#exit",
-    "verificationCommands": [
-      "show vlan"
-    ],
-    "explanation": "＊exitすることで設定が反映される\nセルフチェック（任意）\nSW2# show vlan\n---\nVLAN  Name   Status\n30    SALES  active"
-  },
-  {
-    "id": "newsim_10_t2",
-    "questionNumber": 11,
-    "scenarioId": 10,
-    "scenarioTitle": "10.VLAN と CDP",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "10.VLAN と CDP",
-    "questionText": "【10.VLAN と CDP】\nタスク2\nServerに接続するスイッチポートを設定する",
-    "diagramDescription": "10.VLAN と CDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_10",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config-vlan)#exit",
       "SW2(config)# int fa0/1",
       "SW2(config-if)# switchport mode access",
       "SW2(config-if)# switchport access vlan 20",
-      "SW2(config)#show run"
-    ],
-    "solution": "SW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 20\nSW2(config)#show run",
-    "verificationCommands": null,
-    "explanation": "セルフチェック（任意）\n---\ninterface FastEthernet0/1\nswitchport access vlan 20\nswitchport mode access"
-  },
-  {
-    "id": "newsim_10_t3",
-    "questionNumber": 12,
-    "scenarioId": 10,
-    "scenarioTitle": "10.VLAN と CDP",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "10.VLAN と CDP",
-    "questionText": "【10.VLAN と CDP】\nタスク3\nPC3に接続するスイッチポートを構成する",
-    "diagramDescription": "10.VLAN と CDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_10",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config)#show run",
       "SW2(config-if)# int fa0/3",
       "SW2(config-if)# switchport mode access",
       "SW2(config-if)# switchport access vlan 30",
-      "SW2(config)#show run"
-    ],
-    "solution": "SW2(config-if)# int fa0/3\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 30\nSW2(config)#show run",
-    "verificationCommands": null,
-    "explanation": "セルフチェック（任意）\n---\ninterface FastEthernet0/3\nswitchport access vlan 30\nswitchport mode access"
-  },
-  {
-    "id": "newsim_10_t4",
-    "questionNumber": 13,
-    "scenarioId": 10,
-    "scenarioTitle": "10.VLAN と CDP",
-    "taskNumber": 4,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "10.VLAN と CDP",
-    "questionText": "【10.VLAN と CDP】\nタスク4\nR1のみがシスコ独自のネイバー探索プロトコルでSW1を検出し、ネットワーク上の他のすべてのデバイスは\nSW1を検出できないように設定する。",
-    "diagramDescription": "10.VLAN と CDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_10",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config)#show run",
       "SW1(config)# cdp run",
       "SW1(config)#int Fa0/1",
       "SW1(config-if)#cdp enable",
@@ -20462,25 +20441,94 @@
       "SW1(config-if-range)#no cdp enable",
       "SW1(config-if)#exit"
     ],
-    "solution": "SW1(config)# cdp run\nSW1(config)#int Fa0/1\nSW1(config-if)#cdp enable\nSW1(config-if)#exit\nSW1(config)#int range Fa0/2 - 3\nSW1(config-if-range)#no cdp enable\nSW1(config-if)#exit",
+    "solution": "# --- タスク1 ---\nSW2(config)# vlan 30\nSW2(config-vlan)# name SALES\nSW2(config-vlan)#exit\n\n# --- タスク2 ---\nSW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 20\nSW2(config)#show run\n\n# --- タスク3 ---\nSW2(config-if)# int fa0/3\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 30\nSW2(config)#show run\n\n# --- タスク4 ---\nSW1(config)# cdp run\nSW1(config)#int Fa0/1\nSW1(config-if)#cdp enable\nSW1(config-if)#exit\nSW1(config)#int range Fa0/2 - 3\nSW1(config-if-range)#no cdp enable\nSW1(config-if)#exit",
     "verificationCommands": [
-      "show cdp neighbors",
+      "show vlan",
       "show cdp neighbors"
     ],
-    "explanation": "＊最も安全な設定方法:cdpをグローバルで有効にする → その後に個別で設定する。\n＊「シスコ独自のネイバー探索プロトコル」はCDPのこと。「業界標準」ならLLDP。\nセルフチェック（任意）\nSW1#show cdp neighbors\n---\nDevice ID  Local Intrfce   Holdtme  Capability  Platform  Port ID\nSW2      Fas 0/2     107     S      3560       Fas 0/2\nR1           Fas 0/1     167     R      C2900       Gig 0/0\n＊SW2の行はHoldtime（残り107秒）が経過すると消えます\n＊Capability「能力」。SはSW、Rはルーターという意味。\nRouter#show cdp neighbors\n---\nDevice ID Local Intrfce Holdtme Capability Platform Port ID\nSW1      Gig 0/0    154   3560   Fas    0/1\n設定を保存する\nSW1#copy run start\nSW2#copy run start"
+    "explanation": "【タスク1】\n＊exitすることで設定が反映される\nセルフチェック（任意）\nSW2# show vlan\n---\nVLAN  Name   Status\n30    SALES  active\n\n【タスク2】\nセルフチェック（任意）\n---\ninterface FastEthernet0/1\nswitchport access vlan 20\nswitchport mode access\n\n【タスク3】\nセルフチェック（任意）\n---\ninterface FastEthernet0/3\nswitchport access vlan 30\nswitchport mode access\n\n【タスク4】\n＊最も安全な設定方法:cdpをグローバルで有効にする → その後に個別で設定する。\n＊「シスコ独自のネイバー探索プロトコル」はCDPのこと。「業界標準」ならLLDP。\nセルフチェック（任意）\nSW1#show cdp neighbors\n---\nDevice ID  Local Intrfce   Holdtme  Capability  Platform  Port ID\nSW2      Fas 0/2     107     S      3560       Fas 0/2\nR1           Fas 0/1     167     R      C2900       Gig 0/0\n＊SW2の行はHoldtime（残り107秒）が経過すると消えます\n＊Capability「能力」。SはSW、Rはルーターという意味。\nRouter#show cdp neighbors\n---\nDevice ID Local Intrfce Holdtme Capability Platform Port ID\nSW1      Gig 0/0    154   3560   Fas    0/1\n設定を保存する\nSW1#copy run start\nSW2#copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "Host           VLAN       IP Address\n               PC1          Default      10.10.1.10\n              Server          20         10.20.1.10\n               PC3            30         10.30.1.10\n          各ポートは1つのVLANのみを許可する\n\nタスク1\nPC3が接続するスイッチポートにVLAN30を作成し、名前を「SALES」にする。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config)# vlan 30",
+          "SW2(config-vlan)# name SALES",
+          "SW2(config-vlan)#exit"
+        ],
+        "solution": "SW2(config)# vlan 30\nSW2(config-vlan)# name SALES\nSW2(config-vlan)#exit",
+        "verificationCommands": [
+          "show vlan"
+        ],
+        "explanation": "＊exitすることで設定が反映される\nセルフチェック（任意）\nSW2# show vlan\n---\nVLAN  Name   Status\n30    SALES  active"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\nServerに接続するスイッチポートを設定する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config)# int fa0/1",
+          "SW2(config-if)# switchport mode access",
+          "SW2(config-if)# switchport access vlan 20",
+          "SW2(config)#show run"
+        ],
+        "solution": "SW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 20\nSW2(config)#show run",
+        "verificationCommands": [],
+        "explanation": "セルフチェック（任意）\n---\ninterface FastEthernet0/1\nswitchport access vlan 20\nswitchport mode access"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nPC3に接続するスイッチポートを構成する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config-if)# int fa0/3",
+          "SW2(config-if)# switchport mode access",
+          "SW2(config-if)# switchport access vlan 30",
+          "SW2(config)#show run"
+        ],
+        "solution": "SW2(config-if)# int fa0/3\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 30\nSW2(config)#show run",
+        "verificationCommands": [],
+        "explanation": "セルフチェック（任意）\n---\ninterface FastEthernet0/3\nswitchport access vlan 30\nswitchport mode access"
+      },
+      {
+        "taskNumber": 4,
+        "title": "タスク4",
+        "questionText": "タスク4\nR1のみがシスコ独自のネイバー探索プロトコルでSW1を検出し、ネットワーク上の他のすべてのデバイスは\nSW1を検出できないように設定する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)# cdp run",
+          "SW1(config)#int Fa0/1",
+          "SW1(config-if)#cdp enable",
+          "SW1(config-if)#exit",
+          "SW1(config)#int range Fa0/2 - 3",
+          "SW1(config-if-range)#no cdp enable",
+          "SW1(config-if)#exit"
+        ],
+        "solution": "SW1(config)# cdp run\nSW1(config)#int Fa0/1\nSW1(config-if)#cdp enable\nSW1(config-if)#exit\nSW1(config)#int range Fa0/2 - 3\nSW1(config-if-range)#no cdp enable\nSW1(config-if)#exit",
+        "verificationCommands": [
+          "show cdp neighbors",
+          "show cdp neighbors"
+        ],
+        "explanation": "＊最も安全な設定方法:cdpをグローバルで有効にする → その後に個別で設定する。\n＊「シスコ独自のネイバー探索プロトコル」はCDPのこと。「業界標準」ならLLDP。\nセルフチェック（任意）\nSW1#show cdp neighbors\n---\nDevice ID  Local Intrfce   Holdtme  Capability  Platform  Port ID\nSW2      Fas 0/2     107     S      3560       Fas 0/2\nR1           Fas 0/1     167     R      C2900       Gig 0/0\n＊SW2の行はHoldtime（残り107秒）が経過すると消えます\n＊Capability「能力」。SはSW、Rはルーターという意味。\nRouter#show cdp neighbors\n---\nDevice ID Local Intrfce Holdtme Capability Platform Port ID\nSW1      Gig 0/0    154   3560   Fas    0/1\n設定を保存する\nSW1#copy run start\nSW2#copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_11_t1",
-    "questionNumber": 14,
+    "id": "newsim_11",
+    "questionNumber": 5,
     "scenarioId": 11,
     "scenarioTitle": "11.IPv4 および IPv6 導入",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "11.IPv4 および IPv6 導入",
-    "questionText": "【11.IPv4 および IPv6 導入】\nある企業は新たに16か所の拠点を展開する予定です。\n      これらの拠点はIPv4とIPv6の両方のネットワークを利用します。\n\nタスク1\n172.16.0.0/16は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・最初の使用可能なIPアドレスをSW101のFa0/1に割り当てる\n・最後に使用可能なIPアドレスをSW102のFa0/1に割り当てる",
+    "questionText": "【11.IPv4 および IPv6 導入】（全2タスク）\n・タスク1: ある企業は新たに16か所の拠点を展開する予定です。\n・タスク2: 2001:DB8::/50は以下の要件を満たすこと",
     "diagramDescription": "11.IPv4 および IPv6 導入 のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_11",
     "commandOutputs": null,
@@ -20493,309 +20541,289 @@
       "SW102(config)#int Fa0/1",
       "SW102(config-if)#no switchport",
       "SW102(config-if)#ip address 172.16.31.254 255.255.240.0",
-      "SW102(config-if)#no shut"
-    ],
-    "solution": "SW101(config)#int Fa0/1\nSW101(config-if)#no switchport\nSW101(config-if)#ip address 172.16.16.1 255.255.240.0\nSW101(config-if)#no shut\nSW102(config)#int Fa0/1\nSW102(config-if)#no switchport\nSW102(config-if)#ip address 172.16.31.254 255.255.240.0\nSW102(config-if)#no shut",
-    "verificationCommands": [
-      "show ip interface brief",
-      "show ip interface brief"
-    ],
-    "explanation": "セルフチェック（任意）\nSW101#show ip interface brief\n---\nInterface  IP-Address   OK?  Method   Status Protocol\nFa0/1     172.16.16.1    YES  manual  up   up\nSW102#show ip interface brief\n---\nInterface  IP-Address     OK?  Method   Status Protocol\nFa0/1     172.16.31.254  YES  manual  up   up\n解説\n172.16.0.0/16 がある\n16か所の拠点を展開する → NWを16個に分割する\n＊NWを分割するとは、ホスト部の何ビットかを、NWアドレス部にしてしまうということ。\n16個に分割する:2進数で16を表現するためには、4ビット使用します。（2,4,8,16..）\n/16 → /20にします\n/20は、255.255.240.0です\n分割前 172.16.0.0/16 → 分割後 172.16.0.0/20\n2番目のサブネットを使用する\n1番目 172.16.00000000.0 ～ 172.16.00001111.255  （172.16.0.0/20）\n2番目 172.16.00010000.0 ～ 172.16.00011111.255  （172.16.16.0/20）\n3番目 172.16.00100000.0 ～ 172.16.00101111.255  （172.16.32.0/20）\n（中略）\n16番目 172.16.11110000.0 ～ 172.16.11111111.255  （172.16.240.0/20）\n↓\n2番目とは、172.16.16.0～172.16.31.255の範囲を指します。\n最初の使用可能なIPアドレス\n172.16.16.0はNWアドレスであり、使用不可。\n→172.16.16.1が正解\n最後に使用可能なIPアドレス\n172.16.31.255はブロードキャストアドレスであり、使用不可。\n→172.16.31.254が正解\nno switchport は忘れがちなので注意です。\n「ip add～」が弾かれたら、思い出してみてください。\n本問のアイコンはL3スイッチです。\nルーテッドポートにするために必要な設定です。"
-  },
-  {
-    "id": "newsim_11_t2",
-    "questionNumber": 15,
-    "scenarioId": 11,
-    "scenarioTitle": "11.IPv4 および IPv6 導入",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "11.IPv4 および IPv6 導入",
-    "questionText": "【11.IPv4 および IPv6 導入】\nタスク2\n2001:DB8::/50は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・SW101 の Fa0/1 に固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\n・SW102 の Fa0/1 に固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる",
-    "diagramDescription": "11.IPv4 および IPv6 導入 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_11",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW102(config-if)#no shut",
       "SW101(config)#int Fa0/1",
       "SW101(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64",
       "SW102(config)#int Fa0/1",
       "SW102(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64"
     ],
-    "solution": "SW101(config)#int Fa0/1\nSW101(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64\nSW102(config)#int Fa0/1\nSW102(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64",
+    "solution": "# --- タスク1 ---\nSW101(config)#int Fa0/1\nSW101(config-if)#no switchport\nSW101(config-if)#ip address 172.16.16.1 255.255.240.0\nSW101(config-if)#no shut\nSW102(config)#int Fa0/1\nSW102(config-if)#no switchport\nSW102(config-if)#ip address 172.16.31.254 255.255.240.0\nSW102(config-if)#no shut\n\n# --- タスク2 ---\nSW101(config)#int Fa0/1\nSW101(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64\nSW102(config)#int Fa0/1\nSW102(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64",
     "verificationCommands": [
+      "show ip interface brief",
       "show ipv6 interface brief",
       "show run"
     ],
-    "explanation": "セルフチェック（任意）\nSW101#show ipv6 interface brief\n---\nFastEthernet0/1    [up/up]\n→2001:DB8:0:400:21A:2BFF:FE3C:4D5E\n＊後半部分はMACアドレスに依存するため参考までに。ただし、FFFEがあるはず。\nSW101#show run\n↓\ninterface FastEthernet0/1\nip address 172.16.16.1 255.255.240.0\nipv6 address 2001:DB8:0:400::/64 eui-64\n＊IPv6があることを確認する\n前提知識\n・IPv6は128ビットである（IPv4は32ビット）\n・4桁×8フィールドの構成である 例）2001:0DB8:0000:0000:0000:0000:0000:0001\n・1桁は4ビット、1フィールドは16ビットである\n・変換例は以下のとおり\n2進数「10」      ＝ 10進数「2」   ＝ 16進数「2」\n2進数「1001」   ＝ 10進数「9」   ＝ 16進数「9」\n2進数「1010」   ＝ 10進数「10」 ＝ 16進数「A」\n2進数「1111」   ＝ 10進数「15」 ＝ 16進数「F」\n解説\n16か所の拠点を展開する → NWを16個に分割する\n分割前 2001:DB8::/50\n分割後 2001:DB8:0:400::/54\n1番目 2001:0DB8:0000:0000 0000 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0011 1111 1111:FFFF:FFFF:FFFF:FFFF\n＊下線が51～54ビット目。\n2番目 2001:0DB8:0000:0000 0100 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0111 1111 1111:FFFF:FFFF:FFFF:FFFF\n↓\n2001:DB8:0:0400:: ～ 2001:DB8:0:07FF:FFFF:FFFF:FFFF:FFFF\n（2001:DB8:0:400::/54）\n・固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\nこれは「eui-64」でIPアドレスを設定するということ\n構文:「ipv6 address」＋「ネットワーク部64bit」＋「::/64 eui-64」\n→#ipv6 address 2001:DB8:0:400::/64 eui-64\n【ややこしい】\nEUI-64で設定するときは、構文として「/64」である必要があるので、ここでは「/54」としないこと\n・GUA＝Global Unicast Address＝グローバルユニキャストアドレス\n＊IPv4でいう、グローバルIPアドレスのこと\n設定を保存する\nSW101#copy run start\nSW102#copy run start"
+    "explanation": "【タスク1】\nセルフチェック（任意）\nSW101#show ip interface brief\n---\nInterface  IP-Address   OK?  Method   Status Protocol\nFa0/1     172.16.16.1    YES  manual  up   up\nSW102#show ip interface brief\n---\nInterface  IP-Address     OK?  Method   Status Protocol\nFa0/1     172.16.31.254  YES  manual  up   up\n解説\n172.16.0.0/16 がある\n16か所の拠点を展開する → NWを16個に分割する\n＊NWを分割するとは、ホスト部の何ビットかを、NWアドレス部にしてしまうということ。\n16個に分割する:2進数で16を表現するためには、4ビット使用します。（2,4,8,16..）\n/16 → /20にします\n/20は、255.255.240.0です\n分割前 172.16.0.0/16 → 分割後 172.16.0.0/20\n2番目のサブネットを使用する\n1番目 172.16.00000000.0 ～ 172.16.00001111.255  （172.16.0.0/20）\n2番目 172.16.00010000.0 ～ 172.16.00011111.255  （172.16.16.0/20）\n3番目 172.16.00100000.0 ～ 172.16.00101111.255  （172.16.32.0/20）\n（中略）\n16番目 172.16.11110000.0 ～ 172.16.11111111.255  （172.16.240.0/20）\n↓\n2番目とは、172.16.16.0～172.16.31.255の範囲を指します。\n最初の使用可能なIPアドレス\n172.16.16.0はNWアドレスであり、使用不可。\n→172.16.16.1が正解\n最後に使用可能なIPアドレス\n172.16.31.255はブロードキャストアドレスであり、使用不可。\n→172.16.31.254が正解\nno switchport は忘れがちなので注意です。\n「ip add～」が弾かれたら、思い出してみてください。\n本問のアイコンはL3スイッチです。\nルーテッドポートにするために必要な設定です。\n\n【タスク2】\nセルフチェック（任意）\nSW101#show ipv6 interface brief\n---\nFastEthernet0/1    [up/up]\n→2001:DB8:0:400:21A:2BFF:FE3C:4D5E\n＊後半部分はMACアドレスに依存するため参考までに。ただし、FFFEがあるはず。\nSW101#show run\n↓\ninterface FastEthernet0/1\nip address 172.16.16.1 255.255.240.0\nipv6 address 2001:DB8:0:400::/64 eui-64\n＊IPv6があることを確認する\n前提知識\n・IPv6は128ビットである（IPv4は32ビット）\n・4桁×8フィールドの構成である 例）2001:0DB8:0000:0000:0000:0000:0000:0001\n・1桁は4ビット、1フィールドは16ビットである\n・変換例は以下のとおり\n2進数「10」      ＝ 10進数「2」   ＝ 16進数「2」\n2進数「1001」   ＝ 10進数「9」   ＝ 16進数「9」\n2進数「1010」   ＝ 10進数「10」 ＝ 16進数「A」\n2進数「1111」   ＝ 10進数「15」 ＝ 16進数「F」\n解説\n16か所の拠点を展開する → NWを16個に分割する\n分割前 2001:DB8::/50\n分割後 2001:DB8:0:400::/54\n1番目 2001:0DB8:0000:0000 0000 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0011 1111 1111:FFFF:FFFF:FFFF:FFFF\n＊下線が51～54ビット目。\n2番目 2001:0DB8:0000:0000 0100 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0111 1111 1111:FFFF:FFFF:FFFF:FFFF\n↓\n2001:DB8:0:0400:: ～ 2001:DB8:0:07FF:FFFF:FFFF:FFFF:FFFF\n（2001:DB8:0:400::/54）\n・固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\nこれは「eui-64」でIPアドレスを設定するということ\n構文:「ipv6 address」＋「ネットワーク部64bit」＋「::/64 eui-64」\n→#ipv6 address 2001:DB8:0:400::/64 eui-64\n【ややこしい】\nEUI-64で設定するときは、構文として「/64」である必要があるので、ここでは「/54」としないこと\n・GUA＝Global Unicast Address＝グローバルユニキャストアドレス\n＊IPv4でいう、グローバルIPアドレスのこと\n設定を保存する\nSW101#copy run start\nSW102#copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "ある企業は新たに16か所の拠点を展開する予定です。\n      これらの拠点はIPv4とIPv6の両方のネットワークを利用します。\n\nタスク1\n172.16.0.0/16は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・最初の使用可能なIPアドレスをSW101のFa0/1に割り当てる\n・最後に使用可能なIPアドレスをSW102のFa0/1に割り当てる",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW101(config)#int Fa0/1",
+          "SW101(config-if)#no switchport",
+          "SW101(config-if)#ip address 172.16.16.1 255.255.240.0",
+          "SW101(config-if)#no shut",
+          "SW102(config)#int Fa0/1",
+          "SW102(config-if)#no switchport",
+          "SW102(config-if)#ip address 172.16.31.254 255.255.240.0",
+          "SW102(config-if)#no shut"
+        ],
+        "solution": "SW101(config)#int Fa0/1\nSW101(config-if)#no switchport\nSW101(config-if)#ip address 172.16.16.1 255.255.240.0\nSW101(config-if)#no shut\nSW102(config)#int Fa0/1\nSW102(config-if)#no switchport\nSW102(config-if)#ip address 172.16.31.254 255.255.240.0\nSW102(config-if)#no shut",
+        "verificationCommands": [
+          "show ip interface brief",
+          "show ip interface brief"
+        ],
+        "explanation": "セルフチェック（任意）\nSW101#show ip interface brief\n---\nInterface  IP-Address   OK?  Method   Status Protocol\nFa0/1     172.16.16.1    YES  manual  up   up\nSW102#show ip interface brief\n---\nInterface  IP-Address     OK?  Method   Status Protocol\nFa0/1     172.16.31.254  YES  manual  up   up\n解説\n172.16.0.0/16 がある\n16か所の拠点を展開する → NWを16個に分割する\n＊NWを分割するとは、ホスト部の何ビットかを、NWアドレス部にしてしまうということ。\n16個に分割する:2進数で16を表現するためには、4ビット使用します。（2,4,8,16..）\n/16 → /20にします\n/20は、255.255.240.0です\n分割前 172.16.0.0/16 → 分割後 172.16.0.0/20\n2番目のサブネットを使用する\n1番目 172.16.00000000.0 ～ 172.16.00001111.255  （172.16.0.0/20）\n2番目 172.16.00010000.0 ～ 172.16.00011111.255  （172.16.16.0/20）\n3番目 172.16.00100000.0 ～ 172.16.00101111.255  （172.16.32.0/20）\n（中略）\n16番目 172.16.11110000.0 ～ 172.16.11111111.255  （172.16.240.0/20）\n↓\n2番目とは、172.16.16.0～172.16.31.255の範囲を指します。\n最初の使用可能なIPアドレス\n172.16.16.0はNWアドレスであり、使用不可。\n→172.16.16.1が正解\n最後に使用可能なIPアドレス\n172.16.31.255はブロードキャストアドレスであり、使用不可。\n→172.16.31.254が正解\nno switchport は忘れがちなので注意です。\n「ip add～」が弾かれたら、思い出してみてください。\n本問のアイコンはL3スイッチです。\nルーテッドポートにするために必要な設定です。"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n2001:DB8::/50は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・SW101 の Fa0/1 に固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\n・SW102 の Fa0/1 に固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW101(config)#int Fa0/1",
+          "SW101(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64",
+          "SW102(config)#int Fa0/1",
+          "SW102(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64"
+        ],
+        "solution": "SW101(config)#int Fa0/1\nSW101(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64\nSW102(config)#int Fa0/1\nSW102(config-if)#ipv6 address 2001:DB8:0:400::/64 eui-64",
+        "verificationCommands": [
+          "show ipv6 interface brief",
+          "show run"
+        ],
+        "explanation": "セルフチェック（任意）\nSW101#show ipv6 interface brief\n---\nFastEthernet0/1    [up/up]\n→2001:DB8:0:400:21A:2BFF:FE3C:4D5E\n＊後半部分はMACアドレスに依存するため参考までに。ただし、FFFEがあるはず。\nSW101#show run\n↓\ninterface FastEthernet0/1\nip address 172.16.16.1 255.255.240.0\nipv6 address 2001:DB8:0:400::/64 eui-64\n＊IPv6があることを確認する\n前提知識\n・IPv6は128ビットである（IPv4は32ビット）\n・4桁×8フィールドの構成である 例）2001:0DB8:0000:0000:0000:0000:0000:0001\n・1桁は4ビット、1フィールドは16ビットである\n・変換例は以下のとおり\n2進数「10」      ＝ 10進数「2」   ＝ 16進数「2」\n2進数「1001」   ＝ 10進数「9」   ＝ 16進数「9」\n2進数「1010」   ＝ 10進数「10」 ＝ 16進数「A」\n2進数「1111」   ＝ 10進数「15」 ＝ 16進数「F」\n解説\n16か所の拠点を展開する → NWを16個に分割する\n分割前 2001:DB8::/50\n分割後 2001:DB8:0:400::/54\n1番目 2001:0DB8:0000:0000 0000 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0011 1111 1111:FFFF:FFFF:FFFF:FFFF\n＊下線が51～54ビット目。\n2番目 2001:0DB8:0000:0000 0100 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0111 1111 1111:FFFF:FFFF:FFFF:FFFF\n↓\n2001:DB8:0:0400:: ～ 2001:DB8:0:07FF:FFFF:FFFF:FFFF:FFFF\n（2001:DB8:0:400::/54）\n・固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\nこれは「eui-64」でIPアドレスを設定するということ\n構文:「ipv6 address」＋「ネットワーク部64bit」＋「::/64 eui-64」\n→#ipv6 address 2001:DB8:0:400::/64 eui-64\n【ややこしい】\nEUI-64で設定するときは、構文として「/64」である必要があるので、ここでは「/54」としないこと\n・GUA＝Global Unicast Address＝グローバルユニキャストアドレス\n＊IPv4でいう、グローバルIPアドレスのこと\n設定を保存する\nSW101#copy run start\nSW102#copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_13_t1",
-    "questionNumber": 16,
+    "id": "newsim_13",
+    "questionNumber": 6,
     "scenarioId": 13,
     "scenarioTitle": "13.VLAN と LLDP",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "13.VLAN と LLDP",
-    "questionText": "【13.VLAN と LLDP】\nタスク1\nSW1でVLAN35を作成し、名前を「SALES」にする。",
+    "questionText": "【13.VLAN と LLDP】（全5タスク）\n・タスク1: SW1でVLAN35を作成し、名前を「SALES」にする。\n・タスク2: SW2でVLAN39を作成し、名前を「MARKETING」にする。\n・タスク3: SW1で、PC1に接続するスイッチポートを設定する。1つのVLANのみ許可する。\n・タスク4: SW2で、PC2に接続するスイッチポートを構成する。1つのVLANのみ許可する。\n・タスク5: 業界標準プロトコルを使用してSW1とSW2をユニバーサル ネイバー ディスカバリ用に設定し、PC1に接続するインターフェースで無",
     "diagramDescription": "13.VLAN と LLDP のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_13",
     "commandOutputs": null,
     "options": [],
     "correctAnswers": [
       "SW1(config)# vlan 35",
-      "SW1(config-vlan)# name SALES"
-    ],
-    "solution": "SW1(config)# vlan 35\nSW1(config-vlan)# name SALES",
-    "verificationCommands": [
-      "show vlan"
-    ],
-    "explanation": "セルフチェック（任意）\nSW1#show vlan\n---\nVLAN  Name  Status\n35    SALES  active"
-  },
-  {
-    "id": "newsim_13_t2",
-    "questionNumber": 17,
-    "scenarioId": 13,
-    "scenarioTitle": "13.VLAN と LLDP",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "13.VLAN と LLDP",
-    "questionText": "【13.VLAN と LLDP】\nタスク2\nSW2でVLAN39を作成し、名前を「MARKETING」にする。",
-    "diagramDescription": "13.VLAN と LLDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_13",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW1(config-vlan)# name SALES",
       "SW2(config)# vlan 39",
-      "SW2(config-vlan)# name MARKETING"
-    ],
-    "solution": "SW2(config)# vlan 39\nSW2(config-vlan)# name MARKETING",
-    "verificationCommands": [
-      "show vlan"
-    ],
-    "explanation": "セルフチェック（任意）\nSW2#show vlan\n---\nVLAN  Name        Status\n39      MARKETING     active"
-  },
-  {
-    "id": "newsim_13_t3",
-    "questionNumber": 18,
-    "scenarioId": 13,
-    "scenarioTitle": "13.VLAN と LLDP",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "13.VLAN と LLDP",
-    "questionText": "【13.VLAN と LLDP】\nタスク3\nSW1で、PC1に接続するスイッチポートを設定する。1つのVLANのみ許可する。",
-    "diagramDescription": "13.VLAN と LLDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_13",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config-vlan)# name MARKETING",
       "SW1(config)# int fa0/1",
       "SW1(config-if)# switchport mode access",
-      "SW1(config-if)# switchport access vlan 35"
-    ],
-    "solution": "SW1(config)# int fa0/1\nSW1(config-if)# switchport mode access\nSW1(config-if)# switchport access vlan 35",
-    "verificationCommands": [
-      "show run"
-    ],
-    "explanation": "セルフチェック（任意）\nSW1#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 35\nswitchport mode access"
-  },
-  {
-    "id": "newsim_13_t4",
-    "questionNumber": 19,
-    "scenarioId": 13,
-    "scenarioTitle": "13.VLAN と LLDP",
-    "taskNumber": 4,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "13.VLAN と LLDP",
-    "questionText": "【13.VLAN と LLDP】\nタスク4\nSW2で、PC2に接続するスイッチポートを構成する。1つのVLANのみ許可する。",
-    "diagramDescription": "13.VLAN と LLDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_13",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW1(config-if)# switchport access vlan 35",
       "SW2(config)# int fa0/1",
       "SW2(config-if)# switchport mode access",
-      "SW2(config-if)# switchport access vlan 39"
-    ],
-    "solution": "SW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 39",
-    "verificationCommands": [
-      "show run"
-    ],
-    "explanation": "セルフチェック（任意）\nSW2#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 39\nswitchport mode access"
-  },
-  {
-    "id": "newsim_13_t5",
-    "questionNumber": 20,
-    "scenarioId": 13,
-    "scenarioTitle": "13.VLAN と LLDP",
-    "taskNumber": 5,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "13.VLAN と LLDP",
-    "questionText": "【13.VLAN と LLDP】\nタスク5\n業界標準プロトコルを使用してSW1とSW2をユニバーサル ネイバー ディスカバリ用に設定し、PC1に接続するインターフェースで無\n効にする。",
-    "diagramDescription": "13.VLAN と LLDP のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_13",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config-if)# switchport access vlan 39",
       "SW1(config)# lldp run",
       "SW1(config)# int fa0/1",
       "SW1(config-if)# no lldp receive",
       "SW1(config-if)# no lldp transmit",
       "SW2(config)# lldp run"
     ],
-    "solution": "SW1(config)# lldp run\nSW1(config)# int fa0/1\nSW1(config-if)# no lldp receive\nSW1(config-if)# no lldp transmit\nSW2(config)# lldp run",
+    "solution": "# --- タスク1 ---\nSW1(config)# vlan 35\nSW1(config-vlan)# name SALES\n\n# --- タスク2 ---\nSW2(config)# vlan 39\nSW2(config-vlan)# name MARKETING\n\n# --- タスク3 ---\nSW1(config)# int fa0/1\nSW1(config-if)# switchport mode access\nSW1(config-if)# switchport access vlan 35\n\n# --- タスク4 ---\nSW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 39\n\n# --- タスク5 ---\nSW1(config)# lldp run\nSW1(config)# int fa0/1\nSW1(config-if)# no lldp receive\nSW1(config-if)# no lldp transmit\nSW2(config)# lldp run",
     "verificationCommands": [
-      "show lldp neighbors",
+      "show vlan",
+      "show run",
       "show lldp neighbors"
     ],
-    "explanation": "＊「業界標準プロトコル」「ユニバーサル ネイバー ディスカバリ用」＝LLDPのこと\n＊no lldp receive:受信しない\n＊no lldp transmit:送信しない\nセルフチェック（任意）\n＊どちらも、lldp run を実行後、30秒以上経つと表示される\nSW1# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW2           Fa0/2           120              R              Fa0/2\nSW2# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW1           Fa0/2           120              R              Fa0/2\n設定を保存する\nSW1#copy run start\nSW2#copy run start"
+    "explanation": "【タスク1】\nセルフチェック（任意）\nSW1#show vlan\n---\nVLAN  Name  Status\n35    SALES  active\n\n【タスク2】\nセルフチェック（任意）\nSW2#show vlan\n---\nVLAN  Name        Status\n39      MARKETING     active\n\n【タスク3】\nセルフチェック（任意）\nSW1#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 35\nswitchport mode access\n\n【タスク4】\nセルフチェック（任意）\nSW2#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 39\nswitchport mode access\n\n【タスク5】\n＊「業界標準プロトコル」「ユニバーサル ネイバー ディスカバリ用」＝LLDPのこと\n＊no lldp receive:受信しない\n＊no lldp transmit:送信しない\nセルフチェック（任意）\n＊どちらも、lldp run を実行後、30秒以上経つと表示される\nSW1# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW2           Fa0/2           120              R              Fa0/2\nSW2# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW1           Fa0/2           120              R              Fa0/2\n設定を保存する\nSW1#copy run start\nSW2#copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\nSW1でVLAN35を作成し、名前を「SALES」にする。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)# vlan 35",
+          "SW1(config-vlan)# name SALES"
+        ],
+        "solution": "SW1(config)# vlan 35\nSW1(config-vlan)# name SALES",
+        "verificationCommands": [
+          "show vlan"
+        ],
+        "explanation": "セルフチェック（任意）\nSW1#show vlan\n---\nVLAN  Name  Status\n35    SALES  active"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\nSW2でVLAN39を作成し、名前を「MARKETING」にする。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config)# vlan 39",
+          "SW2(config-vlan)# name MARKETING"
+        ],
+        "solution": "SW2(config)# vlan 39\nSW2(config-vlan)# name MARKETING",
+        "verificationCommands": [
+          "show vlan"
+        ],
+        "explanation": "セルフチェック（任意）\nSW2#show vlan\n---\nVLAN  Name        Status\n39      MARKETING     active"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nSW1で、PC1に接続するスイッチポートを設定する。1つのVLANのみ許可する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)# int fa0/1",
+          "SW1(config-if)# switchport mode access",
+          "SW1(config-if)# switchport access vlan 35"
+        ],
+        "solution": "SW1(config)# int fa0/1\nSW1(config-if)# switchport mode access\nSW1(config-if)# switchport access vlan 35",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "セルフチェック（任意）\nSW1#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 35\nswitchport mode access"
+      },
+      {
+        "taskNumber": 4,
+        "title": "タスク4",
+        "questionText": "タスク4\nSW2で、PC2に接続するスイッチポートを構成する。1つのVLANのみ許可する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config)# int fa0/1",
+          "SW2(config-if)# switchport mode access",
+          "SW2(config-if)# switchport access vlan 39"
+        ],
+        "solution": "SW2(config)# int fa0/1\nSW2(config-if)# switchport mode access\nSW2(config-if)# switchport access vlan 39",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "セルフチェック（任意）\nSW2#show run\n---\ninterface FastEthernet0/1\nswitchport access vlan 39\nswitchport mode access"
+      },
+      {
+        "taskNumber": 5,
+        "title": "タスク5",
+        "questionText": "タスク5\n業界標準プロトコルを使用してSW1とSW2をユニバーサル ネイバー ディスカバリ用に設定し、PC1に接続するインターフェースで無\n効にする。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)# lldp run",
+          "SW1(config)# int fa0/1",
+          "SW1(config-if)# no lldp receive",
+          "SW1(config-if)# no lldp transmit",
+          "SW2(config)# lldp run"
+        ],
+        "solution": "SW1(config)# lldp run\nSW1(config)# int fa0/1\nSW1(config-if)# no lldp receive\nSW1(config-if)# no lldp transmit\nSW2(config)# lldp run",
+        "verificationCommands": [
+          "show lldp neighbors",
+          "show lldp neighbors"
+        ],
+        "explanation": "＊「業界標準プロトコル」「ユニバーサル ネイバー ディスカバリ用」＝LLDPのこと\n＊no lldp receive:受信しない\n＊no lldp transmit:送信しない\nセルフチェック（任意）\n＊どちらも、lldp run を実行後、30秒以上経つと表示される\nSW1# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW2           Fa0/2           120              R              Fa0/2\nSW2# show lldp neighbors\n---\nDevice ID  Local Intf     Hold-time    Capability    Port ID\nSW1           Fa0/2           120              R              Fa0/2\n設定を保存する\nSW1#copy run start\nSW2#copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_20_t1",
-    "questionNumber": 21,
+    "id": "newsim_20",
+    "questionNumber": 7,
     "scenarioId": 20,
     "scenarioTitle": "20.スタティックルーティング4",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "20.スタティックルーティング4",
-    "questionText": "【20.スタティックルーティング4】\nタスク1\n・R1がR2経由を優先してPC1にのみ到達するパスを、スタティックで設定する。\n①まず、ネクストホップ先（R2,e1/1）のIPアドレスを確認する\n---\nInterface              IP-Address\nEthernet1/1   10.0.12.2\n↓\n②設定する",
+    "questionText": "【20.スタティックルーティング4】（全3タスク）\n・タスク1: ・R1がR2経由を優先してPC1にのみ到達するパスを、スタティックで設定する。\n・タスク2: ・R2が故障した場合に備えて、R1→R3→R4→PC1のセカンダリパスを設定する。\n・タスク3: 最小のホップ数を使用して、R1とR3でインターネットへのデフォルトルートを設定する。",
     "diagramDescription": "20.スタティックルーティング4 のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_20",
     "commandOutputs": null,
     "options": [],
     "correctAnswers": [
-      "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2"
+      "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2",
+      "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254",
+      "R2(config)#int e1/1",
+      "R2(config-if)#shutdown",
+      "R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1",
+      "R3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1"
     ],
-    "solution": "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2",
+    "solution": "# --- タスク1 ---\nR1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2\n\n# --- タスク2 ---\nR1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254\nR2(config)#int e1/1\nR2(config-if)#shutdown\n\n# --- タスク3 ---\nR1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1\nR3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1",
     "verificationCommands": [
       "show ip interface brief",
       "show ip route",
       "traceroute 10.0.41.10"
     ],
-    "explanation": "R2#show ip interface brief\n＊構文:ip route 宛先 サブネットマスク ネクストホップ\nセルフチェック（任意）\nR1#show ip route\n---\nS       10.0.41.10/32 [1/0] via 10.0.12.2\nR1#traceroute 10.0.41.10\n---\n1 10.0.12.2   0 msec 0 msec 0 msec  ＊R2,E1/1\n2 10.0.11.2   0 msec 1 msec 0 msec  ＊R4,E1/2\n3 10.0.41.10 0 msec 8 msec 2 msec  ＊PC"
+    "explanation": "【タスク1】\nR2#show ip interface brief\n＊構文:ip route 宛先 サブネットマスク ネクストホップ\nセルフチェック（任意）\nR1#show ip route\n---\nS       10.0.41.10/32 [1/0] via 10.0.12.2\nR1#traceroute 10.0.41.10\n---\n1 10.0.12.2   0 msec 0 msec 0 msec  ＊R2,E1/1\n2 10.0.11.2   0 msec 1 msec 0 msec  ＊R4,E1/2\n3 10.0.41.10 0 msec 8 msec 2 msec  ＊PC\n\n【タスク2】\nR3#show ip interface brief\n＊「254」はAD値である。少なくともスタティックのAD値である「1」を超える必要がある。\nセルフチェック（任意）\nR1#traceroute 10.0.41.10\n---\n1 10.0.13.1 0 msec 1 msec 0 msec  ＊ネクストホップがR3になれば成功\n2 10.0.14.2 0 msec 0 msec 4 msec\n3 10.0.41.10 0 msec 3 msec 1 msec\nR1#show ip route\n---\nS 10.0.41.10/32 [254/0] via 10.0.13.1\n＊「#show ip route」では、プライマリルートしか表示されない。\nつまり、シャットダウンしないとセカンダリルートは表示されない。\n＊もしshutdownして検証するのであれば、no shutで戻してください。\n\n【タスク3】\nセルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.0.13.1 to network 0.0.0.0\nR3#show ip route\n---\nGateway of last resort is 209.165.201.1 to network 0.0.0.0\n設定を保存する\nR1#copy run start\nR3#copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\n・R1がR2経由を優先してPC1にのみ到達するパスを、スタティックで設定する。\n①まず、ネクストホップ先（R2,e1/1）のIPアドレスを確認する\n---\nInterface              IP-Address\nEthernet1/1   10.0.12.2\n↓\n②設定する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2"
+        ],
+        "solution": "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.12.2",
+        "verificationCommands": [
+          "show ip interface brief",
+          "show ip route",
+          "traceroute 10.0.41.10"
+        ],
+        "explanation": "R2#show ip interface brief\n＊構文:ip route 宛先 サブネットマスク ネクストホップ\nセルフチェック（任意）\nR1#show ip route\n---\nS       10.0.41.10/32 [1/0] via 10.0.12.2\nR1#traceroute 10.0.41.10\n---\n1 10.0.12.2   0 msec 0 msec 0 msec  ＊R2,E1/1\n2 10.0.11.2   0 msec 1 msec 0 msec  ＊R4,E1/2\n3 10.0.41.10 0 msec 8 msec 2 msec  ＊PC"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n・R2が故障した場合に備えて、R1→R3→R4→PC1のセカンダリパスを設定する。\n①R3,E1/0のIPアドレスを確認する\n---\nInterface              IP-Address\nEthernet1/0   10.0.13.1\n②設定する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254",
+          "R2(config)#int e1/1",
+          "R2(config-if)#shutdown"
+        ],
+        "solution": "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254\nR2(config)#int e1/1\nR2(config-if)#shutdown",
+        "verificationCommands": [
+          "show ip interface brief",
+          "traceroute 10.0.41.10",
+          "show ip route"
+        ],
+        "explanation": "R3#show ip interface brief\n＊「254」はAD値である。少なくともスタティックのAD値である「1」を超える必要がある。\nセルフチェック（任意）\nR1#traceroute 10.0.41.10\n---\n1 10.0.13.1 0 msec 1 msec 0 msec  ＊ネクストホップがR3になれば成功\n2 10.0.14.2 0 msec 0 msec 4 msec\n3 10.0.41.10 0 msec 3 msec 1 msec\nR1#show ip route\n---\nS 10.0.41.10/32 [254/0] via 10.0.13.1\n＊「#show ip route」では、プライマリルートしか表示されない。\nつまり、シャットダウンしないとセカンダリルートは表示されない。\n＊もしshutdownして検証するのであれば、no shutで戻してください。"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\n最小のホップ数を使用して、R1とR3でインターネットへのデフォルトルートを設定する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1",
+          "R3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1"
+        ],
+        "solution": "R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1\nR3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1",
+        "verificationCommands": [
+          "show ip route",
+          "show ip route"
+        ],
+        "explanation": "セルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.0.13.1 to network 0.0.0.0\nR3#show ip route\n---\nGateway of last resort is 209.165.201.1 to network 0.0.0.0\n設定を保存する\nR1#copy run start\nR3#copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_20_t2",
-    "questionNumber": 22,
-    "scenarioId": 20,
-    "scenarioTitle": "20.スタティックルーティング4",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "20.スタティックルーティング4",
-    "questionText": "【20.スタティックルーティング4】\nタスク2\n・R2が故障した場合に備えて、R1→R3→R4→PC1のセカンダリパスを設定する。\n①R3,E1/0のIPアドレスを確認する\n---\nInterface              IP-Address\nEthernet1/0   10.0.13.1\n②設定する",
-    "diagramDescription": "20.スタティックルーティング4 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_20",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
-      "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254",
-      "R2(config)#int e1/1",
-      "R2(config-if)#shutdown"
-    ],
-    "solution": "R1(config)#ip route 10.0.41.10 255.255.255.255 10.0.13.1 254\nR2(config)#int e1/1\nR2(config-if)#shutdown",
-    "verificationCommands": [
-      "show ip interface brief",
-      "traceroute 10.0.41.10",
-      "show ip route"
-    ],
-    "explanation": "R3#show ip interface brief\n＊「254」はAD値である。少なくともスタティックのAD値である「1」を超える必要がある。\nセルフチェック（任意）\nR1#traceroute 10.0.41.10\n---\n1 10.0.13.1 0 msec 1 msec 0 msec  ＊ネクストホップがR3になれば成功\n2 10.0.14.2 0 msec 0 msec 4 msec\n3 10.0.41.10 0 msec 3 msec 1 msec\nR1#show ip route\n---\nS 10.0.41.10/32 [254/0] via 10.0.13.1\n＊「#show ip route」では、プライマリルートしか表示されない。\nつまり、シャットダウンしないとセカンダリルートは表示されない。\n＊もしshutdownして検証するのであれば、no shutで戻してください。"
-  },
-  {
-    "id": "newsim_20_t3",
-    "questionNumber": 23,
-    "scenarioId": 20,
-    "scenarioTitle": "20.スタティックルーティング4",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "20.スタティックルーティング4",
-    "questionText": "【20.スタティックルーティング4】\nタスク3\n最小のホップ数を使用して、R1とR3でインターネットへのデフォルトルートを設定する。",
-    "diagramDescription": "20.スタティックルーティング4 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_20",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
-      "R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1",
-      "R3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1"
-    ],
-    "solution": "R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.13.1\nR3(config)#ip route 0.0.0.0 0.0.0.0 209.165.201.1",
-    "verificationCommands": [
-      "show ip route",
-      "show ip route"
-    ],
-    "explanation": "セルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.0.13.1 to network 0.0.0.0\nR3#show ip route\n---\nGateway of last resort is 209.165.201.1 to network 0.0.0.0\n設定を保存する\nR1#copy run start\nR3#copy run start"
-  },
-  {
-    "id": "newsim_33_t1",
-    "questionNumber": 24,
+    "id": "newsim_33",
+    "questionNumber": 8,
     "scenarioId": 33,
     "scenarioTitle": "33.スタティックルーティング5",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "33.スタティックルーティング5",
-    "questionText": "【33.スタティックルーティング5】\nタスク1\n①R5に 宛先 10.200.220.6 のホストルートを設定する\n②R1に R3 を経由して R6 に向かうスタティックデフォルトルートを設定する\n③R5からR6に対して、traceroute と ping を実行する",
+    "questionText": "【33.スタティックルーティング5】（全2タスク）\n・タスク1: ①R5に 宛先 10.200.220.6 のホストルートを設定する\n・タスク2: ①R3が故障した場合に備えて、 R1→R2→R4→R6のフローティング スタティック デフォルト ルートを設定す",
     "diagramDescription": "33.スタティックルーティング5 のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_33",
     "commandOutputs": null,
     "options": [],
     "correctAnswers": [
       "R5(config)#ip route 10.200.220.6 255.255.255.255 10.100.110.1",
-      "R1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3"
-    ],
-    "solution": "R5(config)#ip route 10.200.220.6 255.255.255.255 10.100.110.1\nR1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3",
-    "verificationCommands": [
-      "show ip route",
-      "show ip route",
-      "traceroute 10.200.220.6",
-      "ping 10.200.220.6"
-    ],
-    "explanation": "＊ネクストホップはR1を指定する\nセルフチェック（任意）\nR5#show ip route\n---\nS 10.200.220.6/32 [1/0] via 10.100.110.1\nセルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.133.13.3 to network 0.0.0.0\nまたは\nS*   0.0.0.0/0 [1/0] via 10.133.13.3\n＊「*」はデフォルトルートであることを示す\nR5#traceroute 10.200.220.6\n---\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.133.13.3      0 msec    0 msec    0 msec    ＊R3\n3   10.34.34.4        0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\n＊R1＞R3＞R4＞R6の経路であることを確認する\n＊途中で止めたいときは、ctrl+Shift+6\nR5#ping 10.200.220.6\n.!!!! -> successful"
-  },
-  {
-    "id": "newsim_33_t2",
-    "questionNumber": 25,
-    "scenarioId": 33,
-    "scenarioTitle": "33.スタティックルーティング5",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "33.スタティックルーティング5",
-    "questionText": "【33.スタティックルーティング5】\nタスク2\n①R3が故障した場合に備えて、 R1→R2→R4→R6のフローティング スタティック デフォルト ルートを設定す\nる。AD値を 225 に設定する。\n②R2で、戻りトラフィックを 10.100.110.0/25 に転送する。\n③R1,e1/1をシャットダウンし、R5からR6に対して、traceroute と ping を実行する",
-    "diagramDescription": "33.スタティックルーティング5 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_33",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3",
       "R1(config)#ip route 0.0.0.0 0.0.0.0 10.122.12.2 225",
       "R2(config)#ip route 10.100.110.0 255.255.255.128 10.122.12.1",
       "R1(config)#int e1/1",
@@ -20805,25 +20833,68 @@
       "R2#copy run start",
       "R5#copy run start"
     ],
-    "solution": "R1(config)#ip route 0.0.0.0 0.0.0.0 10.122.12.2 225\nR2(config)#ip route 10.100.110.0 255.255.255.128 10.122.12.1\nR1(config)#int e1/1\nR1(config-if)#shut\nR1(config-if)#exit\nR1#copy run start\nR2#copy run start\nR5#copy run start",
+    "solution": "# --- タスク1 ---\nR5(config)#ip route 10.200.220.6 255.255.255.255 10.100.110.1\nR1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3\n\n# --- タスク2 ---\nR1(config)#ip route 0.0.0.0 0.0.0.0 10.122.12.2 225\nR2(config)#ip route 10.100.110.0 255.255.255.128 10.122.12.1\nR1(config)#int e1/1\nR1(config-if)#shut\nR1(config-if)#exit\nR1#copy run start\nR2#copy run start\nR5#copy run start",
     "verificationCommands": [
+      "show ip route",
       "traceroute 10.200.220.6",
       "ping 10.200.220.6"
     ],
-    "explanation": "R5# traceroute 10.200.220.6\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.122.12.2      0 msec    0 msec    0 msec    ＊R2\n3   10.240.24.4      0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\nR5#ping 10.200.220.6\n!!!!! -> successful\n設定を保存する"
+    "explanation": "【タスク1】\n＊ネクストホップはR1を指定する\nセルフチェック（任意）\nR5#show ip route\n---\nS 10.200.220.6/32 [1/0] via 10.100.110.1\nセルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.133.13.3 to network 0.0.0.0\nまたは\nS*   0.0.0.0/0 [1/0] via 10.133.13.3\n＊「*」はデフォルトルートであることを示す\nR5#traceroute 10.200.220.6\n---\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.133.13.3      0 msec    0 msec    0 msec    ＊R3\n3   10.34.34.4        0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\n＊R1＞R3＞R4＞R6の経路であることを確認する\n＊途中で止めたいときは、ctrl+Shift+6\nR5#ping 10.200.220.6\n.!!!! -> successful\n\n【タスク2】\nR5# traceroute 10.200.220.6\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.122.12.2      0 msec    0 msec    0 msec    ＊R2\n3   10.240.24.4      0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\nR5#ping 10.200.220.6\n!!!!! -> successful\n設定を保存する",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\n①R5に 宛先 10.200.220.6 のホストルートを設定する\n②R1に R3 を経由して R6 に向かうスタティックデフォルトルートを設定する\n③R5からR6に対して、traceroute と ping を実行する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R5(config)#ip route 10.200.220.6 255.255.255.255 10.100.110.1",
+          "R1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3"
+        ],
+        "solution": "R5(config)#ip route 10.200.220.6 255.255.255.255 10.100.110.1\nR1(config)#ip route 0.0.0.0 0.0.0.0 10.133.13.3",
+        "verificationCommands": [
+          "show ip route",
+          "show ip route",
+          "traceroute 10.200.220.6",
+          "ping 10.200.220.6"
+        ],
+        "explanation": "＊ネクストホップはR1を指定する\nセルフチェック（任意）\nR5#show ip route\n---\nS 10.200.220.6/32 [1/0] via 10.100.110.1\nセルフチェック（任意）\nR1#show ip route\n---\nGateway of last resort is 10.133.13.3 to network 0.0.0.0\nまたは\nS*   0.0.0.0/0 [1/0] via 10.133.13.3\n＊「*」はデフォルトルートであることを示す\nR5#traceroute 10.200.220.6\n---\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.133.13.3      0 msec    0 msec    0 msec    ＊R3\n3   10.34.34.4        0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\n＊R1＞R3＞R4＞R6の経路であることを確認する\n＊途中で止めたいときは、ctrl+Shift+6\nR5#ping 10.200.220.6\n.!!!! -> successful"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n①R3が故障した場合に備えて、 R1→R2→R4→R6のフローティング スタティック デフォルト ルートを設定す\nる。AD値を 225 に設定する。\n②R2で、戻りトラフィックを 10.100.110.0/25 に転送する。\n③R1,e1/1をシャットダウンし、R5からR6に対して、traceroute と ping を実行する",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip route 0.0.0.0 0.0.0.0 10.122.12.2 225",
+          "R2(config)#ip route 10.100.110.0 255.255.255.128 10.122.12.1",
+          "R1(config)#int e1/1",
+          "R1(config-if)#shut",
+          "R1(config-if)#exit",
+          "R1#copy run start",
+          "R2#copy run start",
+          "R5#copy run start"
+        ],
+        "solution": "R1(config)#ip route 0.0.0.0 0.0.0.0 10.122.12.2 225\nR2(config)#ip route 10.100.110.0 255.255.255.128 10.122.12.1\nR1(config)#int e1/1\nR1(config-if)#shut\nR1(config-if)#exit\nR1#copy run start\nR2#copy run start\nR5#copy run start",
+        "verificationCommands": [
+          "traceroute 10.200.220.6",
+          "ping 10.200.220.6"
+        ],
+        "explanation": "R5# traceroute 10.200.220.6\nType escape sequence to abort.\nTracing the route to traceroute 10.200.220.6\n1   10.100.110.1    0 msec    0 msec    0 msec    ＊R1\n2   10.122.12.2      0 msec    0 msec    0 msec    ＊R2\n3   10.240.24.4      0 msec    0 msec    0 msec    ＊R4\n4   10.200.220.6    0 msec    0 msec    0 msec    ＊R6\nR5#ping 10.200.220.6\n!!!!! -> successful\n設定を保存する"
+      }
+    ]
   },
   {
-    "id": "newsim_35_t1",
-    "questionNumber": 26,
+    "id": "newsim_35",
+    "questionNumber": 9,
     "scenarioId": 35,
     "scenarioTitle": "35.PAT, NTP & DHCP リレー",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "35.PAT, NTP & DHCP リレー",
-    "questionText": "【35.PAT, NTP & DHCP リレー】\nDevice    Loopback 0\n         R1     209.165.200.224/32\n         R2        10.2.2.2/32\n        Sw1        10.1.1.1/32\n\nタスク1\n①R2 に PAT を設定し、10.0.12.1 からの通信を fa0/0 のパブリックな IP アドレスに変換する。\n②Sw1から209.165.200.224へのpingを実行し、R2で変換が成功していることを確認する。",
+    "questionText": "【35.PAT, NTP & DHCP リレー】（全4タスク）\n・タスク1: Device    Loopback 0\n・タスク2: ・R2にはNTPサーバー（ループバックアドレスで）が設定されています。\n・タスク3: Sw1 の VLAN101 インターフェースで R2,fa0/1 に DHCP 要求を転送するよう DHCP リレーエージェントを\n・タスク4: Sw1でSSHによるリモート管理を有効にします。",
     "diagramDescription": "35.PAT, NTP & DHCP リレー のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_35",
     "commandOutputs": null,
@@ -20834,86 +20905,12 @@
       "R2(config)#int fa0/0",
       "R2(config-if)#ip nat outside",
       "R2(config)#access-list 1 permit 10.0.12.1 0.0.0.0",
-      "R2(config)#ip nat inside source list 1 interface fa0/0 overload"
-    ],
-    "solution": "R2(config)#int fa0/1\nR2(config-if)#ip nat inside\nR2(config)#int fa0/0\nR2(config-if)#ip nat outside\nR2(config)#access-list 1 permit 10.0.12.1 0.0.0.0\nR2(config)#ip nat inside source list 1 interface fa0/0 overload",
-    "verificationCommands": [
-      "show run",
-      "ping 209.165.200.224",
-      "show ip nat translations"
-    ],
-    "explanation": "セルフチェック（任意）\nR2#show run\n---\ninterface FastEthernet0/0\nip nat outside\ninterface FastEthernet0/1\nip nat inside\nSw1>ping 209.165.200.224\nType escape sequence to abort.\n---\n..!!!\nセルフチェック（任意）\nR2#show ip nat translations\n---\nPro       Inside global          Inside local       Outside local               Outside global\nicmp    209.165.210.2:2   10.0.12.1:2      209.165.200.224:2    209.165.200.224:2\n＊209.165.210.2 ← R2,fa0/0（図のとおり）\n＊R2,fa0/1 → R2,fa0/0 に変換されている"
-  },
-  {
-    "id": "newsim_35_t2",
-    "questionNumber": 27,
-    "scenarioId": 35,
-    "scenarioTitle": "35.PAT, NTP & DHCP リレー",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "35.PAT, NTP & DHCP リレー",
-    "questionText": "【35.PAT, NTP & DHCP リレー】\nタスク2\n・R2にはNTPサーバー（ループバックアドレスで）が設定されています。\n・Sw1にNTPクライアントを設定する。",
-    "diagramDescription": "35.PAT, NTP & DHCP リレー のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_35",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
-      "Sw1(config)#ntp server 10.2.2.2"
-    ],
-    "solution": "Sw1(config)#ntp server 10.2.2.2",
-    "verificationCommands": [
-      "show ntp status"
-    ],
-    "explanation": "セルフチェック（任意）\nSw1#show ntp status\n---\nClock is synchronized, stratum 4, reference is 10.2.2.2\n＊2分後くらいに実行すると、上記の結果になります。\n＊synchronized（同期した）と、10.2.2.2（同期先IP）をご確認ください。"
-  },
-  {
-    "id": "newsim_35_t3",
-    "questionNumber": 28,
-    "scenarioId": 35,
-    "scenarioTitle": "35.PAT, NTP & DHCP リレー",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "35.PAT, NTP & DHCP リレー",
-    "questionText": "【35.PAT, NTP & DHCP リレー】\nタスク3\nSw1 の VLAN101 インターフェースで R2,fa0/1 に DHCP 要求を転送するよう DHCP リレーエージェントを\n設定する。",
-    "diagramDescription": "35.PAT, NTP & DHCP リレー のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_35",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R2(config)#ip nat inside source list 1 interface fa0/0 overload",
+      "Sw1(config)#ntp server 10.2.2.2",
       "Sw1(config)#int vlan 101",
       "Sw1(config-if)#ip helper-address 10.0.12.2",
       "R3(config)#interface fa0/1",
-      "R3(config-if)#no shut"
-    ],
-    "solution": "Sw1(config)#int vlan 101\nSw1(config-if)#ip helper-address 10.0.12.2\nR3(config)#interface fa0/1\nR3(config-if)#no shut",
-    "verificationCommands": [
-      "show ip interface brief"
-    ],
-    "explanation": "＊R3がSw1を通してR2からIPアドレスをもらいたいという状況\n＊R3はVLAN101に接続しているため、リレーの設定はVLAN101のインターフェースで行う\n＊本問ではR2がDHCPサーバーという想定\n＊ip helper-address にはDHCPサーバーのIPアドレスを指定する。\n＊初期状態ではシャットダウンされている\nセルフチェック（任意）\nR3#show ip interface brief\n---\nInterface                 IP-Address      OK?     Method   Status    Protocol\nFastEthernet0/1       10.101.20.2    YES      DHCP       up         up\n＊MethodがDHCPであり、IPアドレスが割り当てられていることをご確認ください。"
-  },
-  {
-    "id": "newsim_35_t4",
-    "questionNumber": 29,
-    "scenarioId": 35,
-    "scenarioTitle": "35.PAT, NTP & DHCP リレー",
-    "taskNumber": 4,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "35.PAT, NTP & DHCP リレー",
-    "questionText": "【35.PAT, NTP & DHCP リレー】\nタスク4\nSw1でSSHによるリモート管理を有効にします。\n・ドメイン:abc.com\n・RSAキー:2048ビット\n・ユーザーネーム:admin\n・特権EXECモードでログイン\n・VTY 0-4 でSSHのみ許可\n・ログインパスワード:StrongPass!（パスワードは暗号化される設定とする）\n・SSHバージョン:2\n・ローカルユーザーで認証",
-    "diagramDescription": "35.PAT, NTP & DHCP リレー のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_35",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R3(config-if)#no shut",
       "Sw1(config)#hostname Sw1",
       "Sw1(config)#ip domain-name abc.com",
       "Sw1(config)#crypto key generate rsa modulus 2048",
@@ -20926,22 +20923,104 @@
       "R2#copy run start",
       "R3#copy run start"
     ],
-    "solution": "Sw1(config)#hostname Sw1\nSw1(config)#ip domain-name abc.com\nSw1(config)#crypto key generate rsa modulus 2048\nSw1(config)#ip ssh version 2\nSw1(config)#username admin privilege 15 secret StrongPass!\nSw1(config)#line vty 0 4\nSw1(config-line)#login local\nSw1(config-line)#transport input ssh\nSw1#copy run start\nR2#copy run start\nR3#copy run start",
-    "verificationCommands": null,
-    "explanation": "補足）パケトレ\n3行目:パケトレでは入力できません。パケトレでは「rsa」で止めてください。How many bits in the\nmodulus [512]: と聞かれるので、2048と入力します。実際のコマンドと異なるため注意。\n設定を保存する"
+    "solution": "# --- タスク1 ---\nR2(config)#int fa0/1\nR2(config-if)#ip nat inside\nR2(config)#int fa0/0\nR2(config-if)#ip nat outside\nR2(config)#access-list 1 permit 10.0.12.1 0.0.0.0\nR2(config)#ip nat inside source list 1 interface fa0/0 overload\n\n# --- タスク2 ---\nSw1(config)#ntp server 10.2.2.2\n\n# --- タスク3 ---\nSw1(config)#int vlan 101\nSw1(config-if)#ip helper-address 10.0.12.2\nR3(config)#interface fa0/1\nR3(config-if)#no shut\n\n# --- タスク4 ---\nSw1(config)#hostname Sw1\nSw1(config)#ip domain-name abc.com\nSw1(config)#crypto key generate rsa modulus 2048\nSw1(config)#ip ssh version 2\nSw1(config)#username admin privilege 15 secret StrongPass!\nSw1(config)#line vty 0 4\nSw1(config-line)#login local\nSw1(config-line)#transport input ssh\nSw1#copy run start\nR2#copy run start\nR3#copy run start",
+    "verificationCommands": [
+      "show run",
+      "ping 209.165.200.224",
+      "show ip nat translations",
+      "show ntp status",
+      "show ip interface brief"
+    ],
+    "explanation": "【タスク1】\nセルフチェック（任意）\nR2#show run\n---\ninterface FastEthernet0/0\nip nat outside\ninterface FastEthernet0/1\nip nat inside\nSw1>ping 209.165.200.224\nType escape sequence to abort.\n---\n..!!!\nセルフチェック（任意）\nR2#show ip nat translations\n---\nPro       Inside global          Inside local       Outside local               Outside global\nicmp    209.165.210.2:2   10.0.12.1:2      209.165.200.224:2    209.165.200.224:2\n＊209.165.210.2 ← R2,fa0/0（図のとおり）\n＊R2,fa0/1 → R2,fa0/0 に変換されている\n\n【タスク2】\nセルフチェック（任意）\nSw1#show ntp status\n---\nClock is synchronized, stratum 4, reference is 10.2.2.2\n＊2分後くらいに実行すると、上記の結果になります。\n＊synchronized（同期した）と、10.2.2.2（同期先IP）をご確認ください。\n\n【タスク3】\n＊R3がSw1を通してR2からIPアドレスをもらいたいという状況\n＊R3はVLAN101に接続しているため、リレーの設定はVLAN101のインターフェースで行う\n＊本問ではR2がDHCPサーバーという想定\n＊ip helper-address にはDHCPサーバーのIPアドレスを指定する。\n＊初期状態ではシャットダウンされている\nセルフチェック（任意）\nR3#show ip interface brief\n---\nInterface                 IP-Address      OK?     Method   Status    Protocol\nFastEthernet0/1       10.101.20.2    YES      DHCP       up         up\n＊MethodがDHCPであり、IPアドレスが割り当てられていることをご確認ください。\n\n【タスク4】\n補足）パケトレ\n3行目:パケトレでは入力できません。パケトレでは「rsa」で止めてください。How many bits in the\nmodulus [512]: と聞かれるので、2048と入力します。実際のコマンドと異なるため注意。\n設定を保存する",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "Device    Loopback 0\n         R1     209.165.200.224/32\n         R2        10.2.2.2/32\n        Sw1        10.1.1.1/32\n\nタスク1\n①R2 に PAT を設定し、10.0.12.1 からの通信を fa0/0 のパブリックな IP アドレスに変換する。\n②Sw1から209.165.200.224へのpingを実行し、R2で変換が成功していることを確認する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R2(config)#int fa0/1",
+          "R2(config-if)#ip nat inside",
+          "R2(config)#int fa0/0",
+          "R2(config-if)#ip nat outside",
+          "R2(config)#access-list 1 permit 10.0.12.1 0.0.0.0",
+          "R2(config)#ip nat inside source list 1 interface fa0/0 overload"
+        ],
+        "solution": "R2(config)#int fa0/1\nR2(config-if)#ip nat inside\nR2(config)#int fa0/0\nR2(config-if)#ip nat outside\nR2(config)#access-list 1 permit 10.0.12.1 0.0.0.0\nR2(config)#ip nat inside source list 1 interface fa0/0 overload",
+        "verificationCommands": [
+          "show run",
+          "ping 209.165.200.224",
+          "show ip nat translations"
+        ],
+        "explanation": "セルフチェック（任意）\nR2#show run\n---\ninterface FastEthernet0/0\nip nat outside\ninterface FastEthernet0/1\nip nat inside\nSw1>ping 209.165.200.224\nType escape sequence to abort.\n---\n..!!!\nセルフチェック（任意）\nR2#show ip nat translations\n---\nPro       Inside global          Inside local       Outside local               Outside global\nicmp    209.165.210.2:2   10.0.12.1:2      209.165.200.224:2    209.165.200.224:2\n＊209.165.210.2 ← R2,fa0/0（図のとおり）\n＊R2,fa0/1 → R2,fa0/0 に変換されている"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\n・R2にはNTPサーバー（ループバックアドレスで）が設定されています。\n・Sw1にNTPクライアントを設定する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "Sw1(config)#ntp server 10.2.2.2"
+        ],
+        "solution": "Sw1(config)#ntp server 10.2.2.2",
+        "verificationCommands": [
+          "show ntp status"
+        ],
+        "explanation": "セルフチェック（任意）\nSw1#show ntp status\n---\nClock is synchronized, stratum 4, reference is 10.2.2.2\n＊2分後くらいに実行すると、上記の結果になります。\n＊synchronized（同期した）と、10.2.2.2（同期先IP）をご確認ください。"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nSw1 の VLAN101 インターフェースで R2,fa0/1 に DHCP 要求を転送するよう DHCP リレーエージェントを\n設定する。",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "Sw1(config)#int vlan 101",
+          "Sw1(config-if)#ip helper-address 10.0.12.2",
+          "R3(config)#interface fa0/1",
+          "R3(config-if)#no shut"
+        ],
+        "solution": "Sw1(config)#int vlan 101\nSw1(config-if)#ip helper-address 10.0.12.2\nR3(config)#interface fa0/1\nR3(config-if)#no shut",
+        "verificationCommands": [
+          "show ip interface brief"
+        ],
+        "explanation": "＊R3がSw1を通してR2からIPアドレスをもらいたいという状況\n＊R3はVLAN101に接続しているため、リレーの設定はVLAN101のインターフェースで行う\n＊本問ではR2がDHCPサーバーという想定\n＊ip helper-address にはDHCPサーバーのIPアドレスを指定する。\n＊初期状態ではシャットダウンされている\nセルフチェック（任意）\nR3#show ip interface brief\n---\nInterface                 IP-Address      OK?     Method   Status    Protocol\nFastEthernet0/1       10.101.20.2    YES      DHCP       up         up\n＊MethodがDHCPであり、IPアドレスが割り当てられていることをご確認ください。"
+      },
+      {
+        "taskNumber": 4,
+        "title": "タスク4",
+        "questionText": "タスク4\nSw1でSSHによるリモート管理を有効にします。\n・ドメイン:abc.com\n・RSAキー:2048ビット\n・ユーザーネーム:admin\n・特権EXECモードでログイン\n・VTY 0-4 でSSHのみ許可\n・ログインパスワード:StrongPass!（パスワードは暗号化される設定とする）\n・SSHバージョン:2\n・ローカルユーザーで認証",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "Sw1(config)#hostname Sw1",
+          "Sw1(config)#ip domain-name abc.com",
+          "Sw1(config)#crypto key generate rsa modulus 2048",
+          "Sw1(config)#ip ssh version 2",
+          "Sw1(config)#username admin privilege 15 secret StrongPass!",
+          "Sw1(config)#line vty 0 4",
+          "Sw1(config-line)#login local",
+          "Sw1(config-line)#transport input ssh",
+          "Sw1#copy run start",
+          "R2#copy run start",
+          "R3#copy run start"
+        ],
+        "solution": "Sw1(config)#hostname Sw1\nSw1(config)#ip domain-name abc.com\nSw1(config)#crypto key generate rsa modulus 2048\nSw1(config)#ip ssh version 2\nSw1(config)#username admin privilege 15 secret StrongPass!\nSw1(config)#line vty 0 4\nSw1(config-line)#login local\nSw1(config-line)#transport input ssh\nSw1#copy run start\nR2#copy run start\nR3#copy run start",
+        "verificationCommands": [],
+        "explanation": "補足）パケトレ\n3行目:パケトレでは入力できません。パケトレでは「rsa」で止めてください。How many bits in the\nmodulus [512]: と聞かれるので、2048と入力します。実際のコマンドと異なるため注意。\n設定を保存する"
+      }
+    ]
   },
   {
-    "id": "newsim_37_t1",
-    "questionNumber": 30,
+    "id": "newsim_37",
+    "questionNumber": 10,
     "scenarioId": 37,
     "scenarioTitle": "37.NACL DHCP Snooping 3",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "37.NACL DHCP Snooping 3",
-    "questionText": "【37.NACL DHCP Snooping 3】\nタスク1\nR1に最小限のACE数を使用して、拡張名前付きACLを設定し、トポロジ内に配置して、可能な限り多くのリ\nソースを節約します。ACLの要件は次のとおりです。\n・ACL名 = WWW_ACL\n・HTTPをVLAN202からのみ許可 ＊10.101.1.0/24（図のとおり）\n・PC1のTelnetのみをブロック\n・その他のトラフィックはすべて許可",
+    "questionText": "【37.NACL DHCP Snooping 3】（全3タスク）\n・タスク1: R1に最小限のACE数を使用して、拡張名前付きACLを設定し、トポロジ内に配置して、可能な限り多くのリ\n・タスク2: SW2に、仮想ポート0～4でTelnetアクセスを許可するローカルアカウントを設定する。\n・タスク3: SW3を以下のとおり設定する。",
     "diagramDescription": "37.NACL DHCP Snooping 3 のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_37",
     "commandOutputs": null,
@@ -20955,168 +21034,108 @@
       "R1(config-ext-nacl)#exit",
       "R1(config)#int fa0/0",
       "R1(config-if)#ip access-group WWW_ACL in",
-      "R1(config-if)#end"
-    ],
-    "solution": "R1(config)#ip access-list extended WWW_ACL\nR1(config-ext-nacl)#permit tcp 10.101.1.0 0.0.0.255 any eq www\nR1(config-ext-nacl)#deny tcp any any eq www\nR1(config-ext-nacl)#deny tcp host 10.101.0.2 any eq telnet\nR1(config-ext-nacl)#permit ip any any\nR1(config-ext-nacl)#exit\nR1(config)#int fa0/0\nR1(config-if)#ip access-group WWW_ACL in\nR1(config-if)#end",
-    "verificationCommands": [
-      "show ip access-lists",
-      "show run"
-    ],
-    "explanation": "＊wwwは80、telnetは23でもよいです。\nセルフチェック（任意）\nPC1\nC:\\>telnet 10.1.0.2\n---\nTrying 10.1.0.2 ...\n% Connection timed out; remote host not responding\n＊失敗すればOK\nR1#show ip access-lists\n---\nExtended IP access list WWW_ACL\n10 permit tcp 10.101.1.0 0.0.0.255 any eq www\n20 deny tcp any any eq www\n30 deny tcp host 10.101.0.2 any eq telnet\n40 permit ip any any\nR1#show run\n---\nip access-list extended WWW_ACL\npermit tcp 10.101.1.0 0.0.0.255 any eq www\ndeny tcp any any eq www\ndeny tcp host 10.101.0.2 any eq telnet\npermit ip any any"
-  },
-  {
-    "id": "newsim_37_t2",
-    "questionNumber": 31,
-    "scenarioId": 37,
-    "scenarioTitle": "37.NACL DHCP Snooping 3",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "37.NACL DHCP Snooping 3",
-    "questionText": "【37.NACL DHCP Snooping 3】\nタスク2\nSW2に、仮想ポート0～4でTelnetアクセスを許可するローカルアカウントを設定する。\n・ユーザー名: AdminGroup\n・パスワード: BL3D\n・アルゴリズムの種類: Scrypt\n・権限レベル: 特権EXEC\n・タイプ5 ＝ MD5 … secret とだけ打ったときの従来の方式。弱い\n・タイプ8 ＝ SHA-256\n・タイプ9 ＝ scrypt … 現行では最強で、シスコの推奨",
-    "diagramDescription": "37.NACL DHCP Snooping 3 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_37",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R1(config-if)#end",
       "SW2(config)#username AdminGroup privilege 15 algorithm-type scrypt secret BL3D",
       "SW2(config)#line vty 0 4",
       "SW2(config-line)#transport input telnet",
       "SW2(config-line)#login local",
-      "SW2(config-line)#end"
-    ],
-    "solution": "SW2(config)#username AdminGroup privilege 15 algorithm-type scrypt secret BL3D\nSW2(config)#line vty 0 4\nSW2(config-line)#transport input telnet\nSW2(config-line)#login local\nSW2(config-line)#end",
-    "verificationCommands": [
-      "show run"
-    ],
-    "explanation": "＊パケトレはIOSが古いため、「algorithm-type scrypt secret」は打てない。\nsecret パスワード\nalgorithm-type sha256 secret パスワード\nalgorithm-type scrypt secret パスワード\nセルフチェック（任意）\nSW2#show run\n---\nusername AdminGroup privilege 15 secret 9 $9$...\n＊パスワードはsecretにしているので、暗号化されているのが正しい。"
-  },
-  {
-    "id": "newsim_37_t3",
-    "questionNumber": 32,
-    "scenarioId": 37,
-    "scenarioTitle": "37.NACL DHCP Snooping 3",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "37.NACL DHCP Snooping 3",
-    "questionText": "【37.NACL DHCP Snooping 3】\nタスク3\nSW3を以下のとおり設定する。\n・VLAN 102および202のDHCPスヌーピングを有効にする\n・DHCPスヌーピングのMACアドレス検証を有効にする",
-    "diagramDescription": "37.NACL DHCP Snooping 3 のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_37",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW2(config-line)#end",
       "SW3(config)#ip dhcp snooping",
       "SW3(config)#ip dhcp snooping vlan 102,202",
       "SW3(config)#ip dhcp snooping verify mac-address"
     ],
-    "solution": "SW3(config)#ip dhcp snooping\nSW3(config)#ip dhcp snooping vlan 102,202\nSW3(config)#ip dhcp snooping verify mac-address",
+    "solution": "# --- タスク1 ---\nR1(config)#ip access-list extended WWW_ACL\nR1(config-ext-nacl)#permit tcp 10.101.1.0 0.0.0.255 any eq www\nR1(config-ext-nacl)#deny tcp any any eq www\nR1(config-ext-nacl)#deny tcp host 10.101.0.2 any eq telnet\nR1(config-ext-nacl)#permit ip any any\nR1(config-ext-nacl)#exit\nR1(config)#int fa0/0\nR1(config-if)#ip access-group WWW_ACL in\nR1(config-if)#end\n\n# --- タスク2 ---\nSW2(config)#username AdminGroup privilege 15 algorithm-type scrypt secret BL3D\nSW2(config)#line vty 0 4\nSW2(config-line)#transport input telnet\nSW2(config-line)#login local\nSW2(config-line)#end\n\n# --- タスク3 ---\nSW3(config)#ip dhcp snooping\nSW3(config)#ip dhcp snooping vlan 102,202\nSW3(config)#ip dhcp snooping verify mac-address",
     "verificationCommands": [
-      "show ip dhcp snooping",
-      "show run"
+      "show ip access-lists",
+      "show run",
+      "show ip dhcp snooping"
     ],
-    "explanation": "＊snooping（DHCPスヌーピング）＝のぞき見する。クライアントが名乗るMACアドレスとフレームの送信元\nMACが一致するかを検証し、異なっていれば遮断する。\nセルフチェック（任意）\nSW3# show ip dhcp snooping\n---\nDHCP snooping is enabled\nDHCP snooping is configured on following VLANs:102,202 ＊設定されている\nDHCP snooping is operational on following VLANs:102,202 ＊機能している（有効である）\n＊パケトレでは一番最後は「none」となるが、問題なし。\nSW3# show run\n---\nip dhcp snooping vlan 102,202\nip dhcp snooping\n＊設定されたことは確認できるが、機能しているかは不明。\n設定を保存する\nR1# copy run start\nSW2# copy run start\nSW3# copy run start"
+    "explanation": "【タスク1】\n＊wwwは80、telnetは23でもよいです。\nセルフチェック（任意）\nPC1\nC:\\>telnet 10.1.0.2\n---\nTrying 10.1.0.2 ...\n% Connection timed out; remote host not responding\n＊失敗すればOK\nR1#show ip access-lists\n---\nExtended IP access list WWW_ACL\n10 permit tcp 10.101.1.0 0.0.0.255 any eq www\n20 deny tcp any any eq www\n30 deny tcp host 10.101.0.2 any eq telnet\n40 permit ip any any\nR1#show run\n---\nip access-list extended WWW_ACL\npermit tcp 10.101.1.0 0.0.0.255 any eq www\ndeny tcp any any eq www\ndeny tcp host 10.101.0.2 any eq telnet\npermit ip any any\n\n【タスク2】\n＊パケトレはIOSが古いため、「algorithm-type scrypt secret」は打てない。\nsecret パスワード\nalgorithm-type sha256 secret パスワード\nalgorithm-type scrypt secret パスワード\nセルフチェック（任意）\nSW2#show run\n---\nusername AdminGroup privilege 15 secret 9 $9$...\n＊パスワードはsecretにしているので、暗号化されているのが正しい。\n\n【タスク3】\n＊snooping（DHCPスヌーピング）＝のぞき見する。クライアントが名乗るMACアドレスとフレームの送信元\nMACが一致するかを検証し、異なっていれば遮断する。\nセルフチェック（任意）\nSW3# show ip dhcp snooping\n---\nDHCP snooping is enabled\nDHCP snooping is configured on following VLANs:102,202 ＊設定されている\nDHCP snooping is operational on following VLANs:102,202 ＊機能している（有効である）\n＊パケトレでは一番最後は「none」となるが、問題なし。\nSW3# show run\n---\nip dhcp snooping vlan 102,202\nip dhcp snooping\n＊設定されたことは確認できるが、機能しているかは不明。\n設定を保存する\nR1# copy run start\nSW2# copy run start\nSW3# copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\nR1に最小限のACE数を使用して、拡張名前付きACLを設定し、トポロジ内に配置して、可能な限り多くのリ\nソースを節約します。ACLの要件は次のとおりです。\n・ACL名 = WWW_ACL\n・HTTPをVLAN202からのみ許可 ＊10.101.1.0/24（図のとおり）\n・PC1のTelnetのみをブロック\n・その他のトラフィックはすべて許可",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip access-list extended WWW_ACL",
+          "R1(config-ext-nacl)#permit tcp 10.101.1.0 0.0.0.255 any eq www",
+          "R1(config-ext-nacl)#deny tcp any any eq www",
+          "R1(config-ext-nacl)#deny tcp host 10.101.0.2 any eq telnet",
+          "R1(config-ext-nacl)#permit ip any any",
+          "R1(config-ext-nacl)#exit",
+          "R1(config)#int fa0/0",
+          "R1(config-if)#ip access-group WWW_ACL in",
+          "R1(config-if)#end"
+        ],
+        "solution": "R1(config)#ip access-list extended WWW_ACL\nR1(config-ext-nacl)#permit tcp 10.101.1.0 0.0.0.255 any eq www\nR1(config-ext-nacl)#deny tcp any any eq www\nR1(config-ext-nacl)#deny tcp host 10.101.0.2 any eq telnet\nR1(config-ext-nacl)#permit ip any any\nR1(config-ext-nacl)#exit\nR1(config)#int fa0/0\nR1(config-if)#ip access-group WWW_ACL in\nR1(config-if)#end",
+        "verificationCommands": [
+          "show ip access-lists",
+          "show run"
+        ],
+        "explanation": "＊wwwは80、telnetは23でもよいです。\nセルフチェック（任意）\nPC1\nC:\\>telnet 10.1.0.2\n---\nTrying 10.1.0.2 ...\n% Connection timed out; remote host not responding\n＊失敗すればOK\nR1#show ip access-lists\n---\nExtended IP access list WWW_ACL\n10 permit tcp 10.101.1.0 0.0.0.255 any eq www\n20 deny tcp any any eq www\n30 deny tcp host 10.101.0.2 any eq telnet\n40 permit ip any any\nR1#show run\n---\nip access-list extended WWW_ACL\npermit tcp 10.101.1.0 0.0.0.255 any eq www\ndeny tcp any any eq www\ndeny tcp host 10.101.0.2 any eq telnet\npermit ip any any"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\nSW2に、仮想ポート0～4でTelnetアクセスを許可するローカルアカウントを設定する。\n・ユーザー名: AdminGroup\n・パスワード: BL3D\n・アルゴリズムの種類: Scrypt\n・権限レベル: 特権EXEC\n・タイプ5 ＝ MD5 … secret とだけ打ったときの従来の方式。弱い\n・タイプ8 ＝ SHA-256\n・タイプ9 ＝ scrypt … 現行では最強で、シスコの推奨",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW2(config)#username AdminGroup privilege 15 algorithm-type scrypt secret BL3D",
+          "SW2(config)#line vty 0 4",
+          "SW2(config-line)#transport input telnet",
+          "SW2(config-line)#login local",
+          "SW2(config-line)#end"
+        ],
+        "solution": "SW2(config)#username AdminGroup privilege 15 algorithm-type scrypt secret BL3D\nSW2(config)#line vty 0 4\nSW2(config-line)#transport input telnet\nSW2(config-line)#login local\nSW2(config-line)#end",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "＊パケトレはIOSが古いため、「algorithm-type scrypt secret」は打てない。\nsecret パスワード\nalgorithm-type sha256 secret パスワード\nalgorithm-type scrypt secret パスワード\nセルフチェック（任意）\nSW2#show run\n---\nusername AdminGroup privilege 15 secret 9 $9$...\n＊パスワードはsecretにしているので、暗号化されているのが正しい。"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nSW3を以下のとおり設定する。\n・VLAN 102および202のDHCPスヌーピングを有効にする\n・DHCPスヌーピングのMACアドレス検証を有効にする",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW3(config)#ip dhcp snooping",
+          "SW3(config)#ip dhcp snooping vlan 102,202",
+          "SW3(config)#ip dhcp snooping verify mac-address"
+        ],
+        "solution": "SW3(config)#ip dhcp snooping\nSW3(config)#ip dhcp snooping vlan 102,202\nSW3(config)#ip dhcp snooping verify mac-address",
+        "verificationCommands": [
+          "show ip dhcp snooping",
+          "show run"
+        ],
+        "explanation": "＊snooping（DHCPスヌーピング）＝のぞき見する。クライアントが名乗るMACアドレスとフレームの送信元\nMACが一致するかを検証し、異なっていれば遮断する。\nセルフチェック（任意）\nSW3# show ip dhcp snooping\n---\nDHCP snooping is enabled\nDHCP snooping is configured on following VLANs:102,202 ＊設定されている\nDHCP snooping is operational on following VLANs:102,202 ＊機能している（有効である）\n＊パケトレでは一番最後は「none」となるが、問題なし。\nSW3# show run\n---\nip dhcp snooping vlan 102,202\nip dhcp snooping\n＊設定されたことは確認できるが、機能しているかは不明。\n設定を保存する\nR1# copy run start\nSW2# copy run start\nSW3# copy run start"
+      }
+    ]
   },
   {
-    "id": "newsim_38_t1",
-    "questionNumber": 33,
+    "id": "newsim_38",
+    "questionNumber": 11,
     "scenarioId": 38,
     "scenarioTitle": "38.NAT DHCP SSH",
-    "taskNumber": 1,
+    "taskNumber": null,
     "part": "simulation",
     "sourceFile": "simulation.pdf",
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "38.NAT DHCP SSH",
-    "questionText": "【38.NAT DHCP SSH】\nタスク1\n事前定義された設定を参考にして、R1上の NAT/PAT の設定をする。\nR1 事前定義された設定\ninterface Fastethernet0/1\nip nat outside\ninterface Fastethernet0/0\nip nat inside\naccess-list 192 permit ip 192.168.0.0 0.0.3.255 any",
+    "questionText": "【38.NAT DHCP SSH】（全4タスク）\n・タスク1: 事前定義された設定を参考にして、R1上の NAT/PAT の設定をする。\n・タスク2: R1 および SW1 で NTP を設定します。\n・タスク3: SW1 にリレーエージェントを設定します。\n・タスク4: SW1でSSH設定を完了してください。",
     "diagramDescription": "38.NAT DHCP SSH のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_38",
     "commandOutputs": null,
     "options": [],
     "correctAnswers": [
-      "R1(config)#ip nat inside source list 192 interface fa0/1 overload"
-    ],
-    "solution": "R1(config)#ip nat inside source list 192 interface fa0/1 overload",
-    "verificationCommands": [
-      "show run"
-    ],
-    "explanation": "＊192.168.0.0～.3.255から、any（どこに対しても）のIPトラフィックを許可する\n＊意味:「ACL192に合致したアドレスは、R1のfa0/1のIPアドレス＋ポート番号に変換します」\n＊外部に接続したいホストが複数存在するため、NATではなくPATを使用する。\n＊PAT:複数の内部IPを1つの外部IPに変換する。NAPTと同義。\n＊overload を指定すると、複数の内部端末が変換後のIPアドレスを共有できます\nセルフチェック（任意）\nR1#show run\n---\nip nat inside source list 192 interface FastEthernet0/1 overload"
-  },
-  {
-    "id": "newsim_38_t2",
-    "questionNumber": 34,
-    "scenarioId": 38,
-    "scenarioTitle": "38.NAT DHCP SSH",
-    "taskNumber": 2,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "38.NAT DHCP SSH",
-    "questionText": "【38.NAT DHCP SSH】\nタスク2\nR1 および SW1 で NTP を設定します。\n・NTPサーバー:R1\n・ソース:R1のLoopback 0\n・NTPクライアント:SW1\nR1側（サーバー側）\n①サーバーのIPアドレスを確認する\n②設定をする",
-    "diagramDescription": "38.NAT DHCP SSH のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_38",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "R1(config)#ip nat inside source list 192 interface fa0/1 overload",
       "R1(config)#ntp master",
       "R1(config)#ntp source Loopback0",
-      "SW1(config)#ntp server 209.165.202.134"
-    ],
-    "solution": "R1(config)#ntp master\nR1(config)#ntp source Loopback0\nSW1(config)#ntp server 209.165.202.134",
-    "verificationCommands": [
-      "show ip int brief",
-      "show ntp status",
-      "show ntp status"
-    ],
-    "explanation": "＊物理ポートはダウンする可能性があるためループバック（論理ポート）で設定している。\n＊masterの後ろにstratum番号は入れなくてよい。なお、未入力だとデフォルトで8になる。\n＊2行目はパケトレでは設定不可（非対応コマンド）\nSW1側（クライアント側）\nR1#show ip int brief\nInterface         IP-Address          OK?  Method  Status      Protocol\nLoopback0      209.165.202.134  YES  manual   up            up\n＊show run でも可\n↓\nセルフチェック（任意）\nR1#show ntp status\n---\nClock is synchronized, stratum 8\n＊synchronizedは、選択した時刻源に同期している状態を示します。R1は自身のローカルクロックを時刻源と\nし、SW1はR1に同期します。\nSW1# show ntp status\n---\nClock is synchronized, stratum 9, reference is 209.165.202.134\n※クライアント側は設定後、約1分待ってから"
-  },
-  {
-    "id": "newsim_38_t3",
-    "questionNumber": 35,
-    "scenarioId": 38,
-    "scenarioTitle": "38.NAT DHCP SSH",
-    "taskNumber": 3,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "38.NAT DHCP SSH",
-    "questionText": "【38.NAT DHCP SSH】\nタスク3\nSW1 にリレーエージェントを設定します。\n・R1にはDHCPプールと関連情報が事前に設定されています\n・PC1はIPアドレスを自動的に取得するように設定されています",
-    "diagramDescription": "38.NAT DHCP SSH のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_38",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW1(config)#ntp server 209.165.202.134",
       "SW1(config)#interface fa0/2",
       "SW1(config-if)#no switchport",
-      "SW1(config-if)#ip helper-address 172.16.0.9"
-    ],
-    "solution": "SW1(config)#interface fa0/2\nSW1(config-if)#no switchport\nSW1(config-if)#ip helper-address 172.16.0.9",
-    "verificationCommands": null,
-    "explanation": "＊helper-address:リレーエージェントの設定。クライアントが接続されているポートで設定する。DHCPサー\nバーのIPアドレスを指定する。\n＊設定するインターフェースの場所:クライアントからDHCP DISCOVERを受信するところ\n＊指定するIPアドレス:DHCPサーバー\nセルフチェック（任意）\nPC1>ipconfig\n---\nIPv4 Address....................: 192.168.1.11\nSubnet Mask.....................: 255.255.255.0\nR1#sh ip nat translations\n---\nPro  Inside global     Inside local       Outside local      Outside global\nicmp 10.0.18.9:2       192.168.1.11:2     10.0.18.10:2       10.0.18.10:2"
-  },
-  {
-    "id": "newsim_38_t4",
-    "questionNumber": 36,
-    "scenarioId": 38,
-    "scenarioTitle": "38.NAT DHCP SSH",
-    "taskNumber": 4,
-    "part": "simulation",
-    "sourceFile": "simulation.pdf",
-    "type": "simulation",
-    "category": "Simulation",
-    "subcategory": "38.NAT DHCP SSH",
-    "questionText": "【38.NAT DHCP SSH】\nタスク4\nSW1でSSH設定を完了してください。\n・ドメイン:example.com\n・RSAキー:2048ビット\n・ユーザーネーム:admin\n・ユーザーEXECモードでログイン\n・VTY 0-4 でSSHのみ許可\n・ログインパスワード:パスワードはciscoとし、ハッシュ形式で保存する。\n・SSHバージョン:2\n・ローカルユーザーで認証",
-    "diagramDescription": "38.NAT DHCP SSH のネットワーク構成図（上の公式トポロジ図を参照）",
-    "diagramKey": "newsim_38",
-    "commandOutputs": null,
-    "options": [],
-    "correctAnswers": [
+      "SW1(config-if)#ip helper-address 172.16.0.9",
       "SW1(config)# hostname SW1",
       "SW1(config)# ip domain-name example.com",
       "SW1(config)#crypto key generate rsa modulus 2048",
@@ -21126,10 +21145,81 @@
       "SW1(config-line)# login local",
       "SW1(config-line)# transport input ssh"
     ],
-    "solution": "SW1(config)# hostname SW1\nSW1(config)# ip domain-name example.com\nSW1(config)#crypto key generate rsa modulus 2048\nSW1(config)# username admin privilege 1 secret cisco\nSW1(config)#ip ssh version 2\nSW1(config)# line vty 0 4\nSW1(config-line)# login local\nSW1(config-line)# transport input ssh",
+    "solution": "# --- タスク1 ---\nR1(config)#ip nat inside source list 192 interface fa0/1 overload\n\n# --- タスク2 ---\nR1(config)#ntp master\nR1(config)#ntp source Loopback0\nSW1(config)#ntp server 209.165.202.134\n\n# --- タスク3 ---\nSW1(config)#interface fa0/2\nSW1(config-if)#no switchport\nSW1(config-if)#ip helper-address 172.16.0.9\n\n# --- タスク4 ---\nSW1(config)# hostname SW1\nSW1(config)# ip domain-name example.com\nSW1(config)#crypto key generate rsa modulus 2048\nSW1(config)# username admin privilege 1 secret cisco\nSW1(config)#ip ssh version 2\nSW1(config)# line vty 0 4\nSW1(config-line)# login local\nSW1(config-line)# transport input ssh",
     "verificationCommands": [
-      "show run"
+      "show run",
+      "show ip int brief",
+      "show ntp status"
     ],
-    "explanation": "＊パケトレでは、rsaで止めてください。How many bits in the modulus [512]: と聞かれるので、2048（4\n倍）と入力します。\nセルフチェック（任意）\nSW1#show run\n↓\nusername admin privilege 1 secret 5 $1$..\n設定を保存する\nR1# copy run start\nSW1# copy run start"
+    "explanation": "【タスク1】\n＊192.168.0.0～.3.255から、any（どこに対しても）のIPトラフィックを許可する\n＊意味:「ACL192に合致したアドレスは、R1のfa0/1のIPアドレス＋ポート番号に変換します」\n＊外部に接続したいホストが複数存在するため、NATではなくPATを使用する。\n＊PAT:複数の内部IPを1つの外部IPに変換する。NAPTと同義。\n＊overload を指定すると、複数の内部端末が変換後のIPアドレスを共有できます\nセルフチェック（任意）\nR1#show run\n---\nip nat inside source list 192 interface FastEthernet0/1 overload\n\n【タスク2】\n＊物理ポートはダウンする可能性があるためループバック（論理ポート）で設定している。\n＊masterの後ろにstratum番号は入れなくてよい。なお、未入力だとデフォルトで8になる。\n＊2行目はパケトレでは設定不可（非対応コマンド）\nSW1側（クライアント側）\nR1#show ip int brief\nInterface         IP-Address          OK?  Method  Status      Protocol\nLoopback0      209.165.202.134  YES  manual   up            up\n＊show run でも可\n↓\nセルフチェック（任意）\nR1#show ntp status\n---\nClock is synchronized, stratum 8\n＊synchronizedは、選択した時刻源に同期している状態を示します。R1は自身のローカルクロックを時刻源と\nし、SW1はR1に同期します。\nSW1# show ntp status\n---\nClock is synchronized, stratum 9, reference is 209.165.202.134\n※クライアント側は設定後、約1分待ってから\n\n【タスク3】\n＊helper-address:リレーエージェントの設定。クライアントが接続されているポートで設定する。DHCPサー\nバーのIPアドレスを指定する。\n＊設定するインターフェースの場所:クライアントからDHCP DISCOVERを受信するところ\n＊指定するIPアドレス:DHCPサーバー\nセルフチェック（任意）\nPC1>ipconfig\n---\nIPv4 Address....................: 192.168.1.11\nSubnet Mask.....................: 255.255.255.0\nR1#sh ip nat translations\n---\nPro  Inside global     Inside local       Outside local      Outside global\nicmp 10.0.18.9:2       192.168.1.11:2     10.0.18.10:2       10.0.18.10:2\n\n【タスク4】\n＊パケトレでは、rsaで止めてください。How many bits in the modulus [512]: と聞かれるので、2048（4\n倍）と入力します。\nセルフチェック（任意）\nSW1#show run\n↓\nusername admin privilege 1 secret 5 $1$..\n設定を保存する\nR1# copy run start\nSW1# copy run start",
+    "tasks": [
+      {
+        "taskNumber": 1,
+        "title": "タスク1",
+        "questionText": "タスク1\n事前定義された設定を参考にして、R1上の NAT/PAT の設定をする。\nR1 事前定義された設定\ninterface Fastethernet0/1\nip nat outside\ninterface Fastethernet0/0\nip nat inside\naccess-list 192 permit ip 192.168.0.0 0.0.3.255 any",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ip nat inside source list 192 interface fa0/1 overload"
+        ],
+        "solution": "R1(config)#ip nat inside source list 192 interface fa0/1 overload",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "＊192.168.0.0～.3.255から、any（どこに対しても）のIPトラフィックを許可する\n＊意味:「ACL192に合致したアドレスは、R1のfa0/1のIPアドレス＋ポート番号に変換します」\n＊外部に接続したいホストが複数存在するため、NATではなくPATを使用する。\n＊PAT:複数の内部IPを1つの外部IPに変換する。NAPTと同義。\n＊overload を指定すると、複数の内部端末が変換後のIPアドレスを共有できます\nセルフチェック（任意）\nR1#show run\n---\nip nat inside source list 192 interface FastEthernet0/1 overload"
+      },
+      {
+        "taskNumber": 2,
+        "title": "タスク2",
+        "questionText": "タスク2\nR1 および SW1 で NTP を設定します。\n・NTPサーバー:R1\n・ソース:R1のLoopback 0\n・NTPクライアント:SW1\nR1側（サーバー側）\n①サーバーのIPアドレスを確認する\n②設定をする",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "R1(config)#ntp master",
+          "R1(config)#ntp source Loopback0",
+          "SW1(config)#ntp server 209.165.202.134"
+        ],
+        "solution": "R1(config)#ntp master\nR1(config)#ntp source Loopback0\nSW1(config)#ntp server 209.165.202.134",
+        "verificationCommands": [
+          "show ip int brief",
+          "show ntp status",
+          "show ntp status"
+        ],
+        "explanation": "＊物理ポートはダウンする可能性があるためループバック（論理ポート）で設定している。\n＊masterの後ろにstratum番号は入れなくてよい。なお、未入力だとデフォルトで8になる。\n＊2行目はパケトレでは設定不可（非対応コマンド）\nSW1側（クライアント側）\nR1#show ip int brief\nInterface         IP-Address          OK?  Method  Status      Protocol\nLoopback0      209.165.202.134  YES  manual   up            up\n＊show run でも可\n↓\nセルフチェック（任意）\nR1#show ntp status\n---\nClock is synchronized, stratum 8\n＊synchronizedは、選択した時刻源に同期している状態を示します。R1は自身のローカルクロックを時刻源と\nし、SW1はR1に同期します。\nSW1# show ntp status\n---\nClock is synchronized, stratum 9, reference is 209.165.202.134\n※クライアント側は設定後、約1分待ってから"
+      },
+      {
+        "taskNumber": 3,
+        "title": "タスク3",
+        "questionText": "タスク3\nSW1 にリレーエージェントを設定します。\n・R1にはDHCPプールと関連情報が事前に設定されています\n・PC1はIPアドレスを自動的に取得するように設定されています",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)#interface fa0/2",
+          "SW1(config-if)#no switchport",
+          "SW1(config-if)#ip helper-address 172.16.0.9"
+        ],
+        "solution": "SW1(config)#interface fa0/2\nSW1(config-if)#no switchport\nSW1(config-if)#ip helper-address 172.16.0.9",
+        "verificationCommands": [],
+        "explanation": "＊helper-address:リレーエージェントの設定。クライアントが接続されているポートで設定する。DHCPサー\nバーのIPアドレスを指定する。\n＊設定するインターフェースの場所:クライアントからDHCP DISCOVERを受信するところ\n＊指定するIPアドレス:DHCPサーバー\nセルフチェック（任意）\nPC1>ipconfig\n---\nIPv4 Address....................: 192.168.1.11\nSubnet Mask.....................: 255.255.255.0\nR1#sh ip nat translations\n---\nPro  Inside global     Inside local       Outside local      Outside global\nicmp 10.0.18.9:2       192.168.1.11:2     10.0.18.10:2       10.0.18.10:2"
+      },
+      {
+        "taskNumber": 4,
+        "title": "タスク4",
+        "questionText": "タスク4\nSW1でSSH設定を完了してください。\n・ドメイン:example.com\n・RSAキー:2048ビット\n・ユーザーネーム:admin\n・ユーザーEXECモードでログイン\n・VTY 0-4 でSSHのみ許可\n・ログインパスワード:パスワードはciscoとし、ハッシュ形式で保存する。\n・SSHバージョン:2\n・ローカルユーザーで認証",
+        "commandOutputs": null,
+        "correctAnswers": [
+          "SW1(config)# hostname SW1",
+          "SW1(config)# ip domain-name example.com",
+          "SW1(config)#crypto key generate rsa modulus 2048",
+          "SW1(config)# username admin privilege 1 secret cisco",
+          "SW1(config)#ip ssh version 2",
+          "SW1(config)# line vty 0 4",
+          "SW1(config-line)# login local",
+          "SW1(config-line)# transport input ssh"
+        ],
+        "solution": "SW1(config)# hostname SW1\nSW1(config)# ip domain-name example.com\nSW1(config)#crypto key generate rsa modulus 2048\nSW1(config)# username admin privilege 1 secret cisco\nSW1(config)#ip ssh version 2\nSW1(config)# line vty 0 4\nSW1(config-line)# login local\nSW1(config-line)# transport input ssh",
+        "verificationCommands": [
+          "show run"
+        ],
+        "explanation": "＊パケトレでは、rsaで止めてください。How many bits in the modulus [512]: と聞かれるので、2048（4\n倍）と入力します。\nセルフチェック（任意）\nSW1#show run\n↓\nusername admin privilege 1 secret 5 $1$..\n設定を保存する\nR1# copy run start\nSW1# copy run start"
+      }
+    ]
   }
 ]
