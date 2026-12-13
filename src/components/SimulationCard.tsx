@@ -454,6 +454,58 @@ export const SimulationCard: React.FC<SimulationCardProps> = ({
                   />
                 </div>
               )}
+
+              {/* Scenario-wide Premise & Addressing/VLAN Table (always visible across all tasks) */}
+              {(question.scenarioTable || question.scenarioPremise) && (
+                <div
+                  data-testid="sim-scenario-premise"
+                  className="w-full bg-slate-900/95 border border-cyan-500/40 rounded-xl p-3.5 space-y-2.5 shadow-inner"
+                >
+                  <div className="text-[11px] font-bold text-cyan-300 flex items-center space-x-1.5">
+                    <FileText className="w-3.5 h-3.5 shrink-0" />
+                    <span>前提条件・構成表（全タスク共通）</span>
+                  </div>
+
+                  {question.scenarioTable && (
+                    <div className="overflow-x-auto rounded-lg border border-slate-700">
+                      <table className="w-full text-xs text-left border-collapse">
+                        <thead>
+                          <tr className="bg-slate-800/90 text-cyan-200 font-bold border-b border-slate-700">
+                            {question.scenarioTable.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="px-3 py-1.5 font-mono text-center border-r last:border-r-0 border-slate-700"
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800 bg-slate-950/90 text-slate-100 font-mono">
+                          {question.scenarioTable.rows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-slate-900/70">
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className="px-3 py-1.5 text-center border-r last:border-r-0 border-slate-800"
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {question.scenarioPremise && (
+                    <div className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 whitespace-pre-wrap leading-relaxed font-medium">
+                      {question.scenarioPremise}
+                    </div>
+                  )}
+                </div>
+              )}
               <svg
                 viewBox="0 0 600 330"
                 className="w-full h-56 sm:h-64 bg-slate-950 rounded-xl border border-slate-800/80 shadow-inner select-none"

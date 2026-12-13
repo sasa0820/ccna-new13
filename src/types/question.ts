@@ -7,6 +7,11 @@ export interface QuestionOption {
   text: string;
 }
 
+export interface ScenarioTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface SimulationTask {
   taskNumber: number;
   title: string;
@@ -32,6 +37,8 @@ export interface QuestionItem {
   questionText: string;
   diagramDescription?: string | null;
   diagramKey?: string | null;
+  scenarioPremise?: string | null;
+  scenarioTable?: ScenarioTable | null;
   commandOutputs?: string | null;
   options?: QuestionOption[];
   correctAnswers: string[];

@@ -20416,7 +20416,7 @@
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "10.VLAN と CDP",
-    "questionText": "【10.VLAN と CDP】（全4タスク）\n・タスク1: Host           VLAN       IP Address\n・タスク2: Serverに接続するスイッチポートを設定する\n・タスク3: PC3に接続するスイッチポートを構成する\n・タスク4: R1のみがシスコ独自のネイバー探索プロトコルでSW1を検出し、ネットワーク上の他のすべてのデバイスは",
+    "questionText": "【10.VLAN と CDP】（全4タスク）\n・タスク1: PC3が接続するスイッチポートにVLAN30を作成し、名前を「SALES」にする。\n・タスク2: Serverに接続するスイッチポートを設定する\n・タスク3: PC3に接続するスイッチポートを構成する\n・タスク4: R1のみがシスコ独自のネイバー探索プロトコルでSW1を検出し、ネットワーク上の他のすべてのデバイスは",
     "diagramDescription": "10.VLAN と CDP のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_10",
     "commandOutputs": null,
@@ -20451,7 +20451,7 @@
       {
         "taskNumber": 1,
         "title": "タスク1",
-        "questionText": "Host           VLAN       IP Address\n               PC1          Default      10.10.1.10\n              Server          20         10.20.1.10\n               PC3            30         10.30.1.10\n          各ポートは1つのVLANのみを許可する\n\nタスク1\nPC3が接続するスイッチポートにVLAN30を作成し、名前を「SALES」にする。",
+        "questionText": "タスク1\nPC3が接続するスイッチポートにVLAN30を作成し、名前を「SALES」にする。",
         "commandOutputs": null,
         "correctAnswers": [
           "SW2(config)# vlan 30",
@@ -20515,7 +20515,32 @@
         ],
         "explanation": "＊最も安全な設定方法:cdpをグローバルで有効にする → その後に個別で設定する。\n＊「シスコ独自のネイバー探索プロトコル」はCDPのこと。「業界標準」ならLLDP。\nセルフチェック（任意）\nSW1#show cdp neighbors\n---\nDevice ID  Local Intrfce   Holdtme  Capability  Platform  Port ID\nSW2      Fas 0/2     107     S      3560       Fas 0/2\nR1           Fas 0/1     167     R      C2900       Gig 0/0\n＊SW2の行はHoldtime（残り107秒）が経過すると消えます\n＊Capability「能力」。SはSW、Rはルーターという意味。\nRouter#show cdp neighbors\n---\nDevice ID Local Intrfce Holdtme Capability Platform Port ID\nSW1      Gig 0/0    154   3560   Fas    0/1\n設定を保存する\nSW1#copy run start\nSW2#copy run start"
       }
-    ]
+    ],
+    "scenarioTable": {
+      "headers": [
+        "Host",
+        "VLAN",
+        "IP Address"
+      ],
+      "rows": [
+        [
+          "PC1",
+          "Default",
+          "10.10.1.10"
+        ],
+        [
+          "Server",
+          "20",
+          "10.20.1.10"
+        ],
+        [
+          "PC3",
+          "30",
+          "10.30.1.10"
+        ]
+      ]
+    },
+    "scenarioPremise": "各ポートは1つのVLANのみを許可する"
   },
   {
     "id": "newsim_11",
@@ -20528,7 +20553,7 @@
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "11.IPv4 および IPv6 導入",
-    "questionText": "【11.IPv4 および IPv6 導入】（全2タスク）\n・タスク1: ある企業は新たに16か所の拠点を展開する予定です。\n・タスク2: 2001:DB8::/50は以下の要件を満たすこと",
+    "questionText": "【11.IPv4 および IPv6 導入】（全2タスク）\n・タスク1: 172.16.0.0/16は以下の要件を満たすこと\n・タスク2: 2001:DB8::/50は以下の要件を満たすこと",
     "diagramDescription": "11.IPv4 および IPv6 導入 のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_11",
     "commandOutputs": null,
@@ -20558,7 +20583,7 @@
       {
         "taskNumber": 1,
         "title": "タスク1",
-        "questionText": "ある企業は新たに16か所の拠点を展開する予定です。\n      これらの拠点はIPv4とIPv6の両方のネットワークを利用します。\n\nタスク1\n172.16.0.0/16は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・最初の使用可能なIPアドレスをSW101のFa0/1に割り当てる\n・最後に使用可能なIPアドレスをSW102のFa0/1に割り当てる",
+        "questionText": "タスク1\n172.16.0.0/16は以下の要件を満たすこと\n・2番目のサブネットを使用する\n・最初の使用可能なIPアドレスをSW101のFa0/1に割り当てる\n・最後に使用可能なIPアドレスをSW102のFa0/1に割り当てる",
         "commandOutputs": null,
         "correctAnswers": [
           "SW101(config)#int Fa0/1",
@@ -20595,7 +20620,8 @@
         ],
         "explanation": "セルフチェック（任意）\nSW101#show ipv6 interface brief\n---\nFastEthernet0/1    [up/up]\n→2001:DB8:0:400:21A:2BFF:FE3C:4D5E\n＊後半部分はMACアドレスに依存するため参考までに。ただし、FFFEがあるはず。\nSW101#show run\n↓\ninterface FastEthernet0/1\nip address 172.16.16.1 255.255.240.0\nipv6 address 2001:DB8:0:400::/64 eui-64\n＊IPv6があることを確認する\n前提知識\n・IPv6は128ビットである（IPv4は32ビット）\n・4桁×8フィールドの構成である 例）2001:0DB8:0000:0000:0000:0000:0000:0001\n・1桁は4ビット、1フィールドは16ビットである\n・変換例は以下のとおり\n2進数「10」      ＝ 10進数「2」   ＝ 16進数「2」\n2進数「1001」   ＝ 10進数「9」   ＝ 16進数「9」\n2進数「1010」   ＝ 10進数「10」 ＝ 16進数「A」\n2進数「1111」   ＝ 10進数「15」 ＝ 16進数「F」\n解説\n16か所の拠点を展開する → NWを16個に分割する\n分割前 2001:DB8::/50\n分割後 2001:DB8:0:400::/54\n1番目 2001:0DB8:0000:0000 0000 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0011 1111 1111:FFFF:FFFF:FFFF:FFFF\n＊下線が51～54ビット目。\n2番目 2001:0DB8:0000:0000 0100 0000 0000:0:0:0:0\n～ 2001:0DB8:0000:0000 0111 1111 1111:FFFF:FFFF:FFFF:FFFF\n↓\n2001:DB8:0:0400:: ～ 2001:DB8:0:07FF:FFFF:FFFF:FFFF:FFFF\n（2001:DB8:0:400::/54）\n・固有の 64 ビットインターフェイス識別子を使用して IPv6 GUA を割り当てる\nこれは「eui-64」でIPアドレスを設定するということ\n構文:「ipv6 address」＋「ネットワーク部64bit」＋「::/64 eui-64」\n→#ipv6 address 2001:DB8:0:400::/64 eui-64\n【ややこしい】\nEUI-64で設定するときは、構文として「/64」である必要があるので、ここでは「/54」としないこと\n・GUA＝Global Unicast Address＝グローバルユニキャストアドレス\n＊IPv4でいう、グローバルIPアドレスのこと\n設定を保存する\nSW101#copy run start\nSW102#copy run start"
       }
-    ]
+    ],
+    "scenarioPremise": "ある企業は新たに16か所の拠点を展開する予定です。\nこれらの拠点はIPv4とIPv6の両方のネットワークを利用します。"
   },
   {
     "id": "newsim_13",
@@ -20894,7 +20920,7 @@
     "type": "simulation",
     "category": "Simulation",
     "subcategory": "35.PAT, NTP & DHCP リレー",
-    "questionText": "【35.PAT, NTP & DHCP リレー】（全4タスク）\n・タスク1: Device    Loopback 0\n・タスク2: ・R2にはNTPサーバー（ループバックアドレスで）が設定されています。\n・タスク3: Sw1 の VLAN101 インターフェースで R2,fa0/1 に DHCP 要求を転送するよう DHCP リレーエージェントを\n・タスク4: Sw1でSSHによるリモート管理を有効にします。",
+    "questionText": "【35.PAT, NTP & DHCP リレー】（全4タスク）\n・タスク1: ①R2 に PAT を設定し、10.0.12.1 からの通信を fa0/0 のパブリックな IP アドレスに変換する。\n・タスク2: ・R2にはNTPサーバー（ループバックアドレスで）が設定されています。\n・タスク3: Sw1 の VLAN101 インターフェースで R2,fa0/1 に DHCP 要求を転送するよう DHCP リレーエージェントを\n・タスク4: Sw1でSSHによるリモート管理を有効にします。",
     "diagramDescription": "35.PAT, NTP & DHCP リレー のネットワーク構成図（上の公式トポロジ図を参照）",
     "diagramKey": "newsim_35",
     "commandOutputs": null,
@@ -20936,7 +20962,7 @@
       {
         "taskNumber": 1,
         "title": "タスク1",
-        "questionText": "Device    Loopback 0\n         R1     209.165.200.224/32\n         R2        10.2.2.2/32\n        Sw1        10.1.1.1/32\n\nタスク1\n①R2 に PAT を設定し、10.0.12.1 からの通信を fa0/0 のパブリックな IP アドレスに変換する。\n②Sw1から209.165.200.224へのpingを実行し、R2で変換が成功していることを確認する。",
+        "questionText": "タスク1\n①R2 に PAT を設定し、10.0.12.1 からの通信を fa0/0 のパブリックな IP アドレスに変換する。\n②Sw1から209.165.200.224へのpingを実行し、R2で変換が成功していることを確認する。",
         "commandOutputs": null,
         "correctAnswers": [
           "R2(config)#int fa0/1",
@@ -21007,7 +21033,27 @@
         "verificationCommands": [],
         "explanation": "補足）パケトレ\n3行目:パケトレでは入力できません。パケトレでは「rsa」で止めてください。How many bits in the\nmodulus [512]: と聞かれるので、2048と入力します。実際のコマンドと異なるため注意。\n設定を保存する"
       }
-    ]
+    ],
+    "scenarioTable": {
+      "headers": [
+        "Device",
+        "Loopback 0"
+      ],
+      "rows": [
+        [
+          "R1",
+          "209.165.200.224/32"
+        ],
+        [
+          "R2",
+          "10.2.2.2/32"
+        ],
+        [
+          "Sw1",
+          "10.1.1.1/32"
+        ]
+      ]
+    }
   },
   {
     "id": "newsim_37",
